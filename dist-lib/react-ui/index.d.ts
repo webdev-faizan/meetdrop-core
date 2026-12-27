@@ -1,22 +1,41 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, Ref, RefObject } from 'react';
+import { ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, HTMLAttributes, RefObject } from 'react';
 export { cn } from '@meetdrop/core';
 
-type GlassButtonVariant = 'primary' | 'glass' | 'ghost' | 'danger';
-type GlassButtonSize = 'sm' | 'md' | 'lg';
-interface GlassButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-    /** Visual style. `glass` is the frosted translucent style. */
+type GlassButtonVariant = 'contained' | 'glass' | 'outline' | 'text' | 'link' | 'warning' | 'destructive';
+type GlassButtonSize = 'large' | 'medium' | 'small' | 'extrasmall';
+type GlassButtonSeverity = 'default' | 'success';
+interface GlassButtonBaseProps {
     variant?: GlassButtonVariant;
     size?: GlassButtonSize;
-    fullWidth?: boolean;
-    /** Shows a spinner and disables the button. */
+    severity?: GlassButtonSeverity;
     loading?: boolean;
+    selected?: boolean;
+    disabled?: boolean;
+    fullWidth?: boolean;
+    successLabel?: string;
+    successDuration?: number;
     startIcon?: ReactNode;
     endIcon?: ReactNode;
-    ref?: Ref<HTMLButtonElement>;
+    children?: ReactNode;
+}
+type GlassButtonAsButtonProps = GlassButtonBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof GlassButtonBaseProps> & {
+    href?: undefined;
+};
+type GlassButtonAsLinkProps = GlassButtonBaseProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof GlassButtonBaseProps> & {
+    href: string;
+};
+type GlassButtonProps = GlassButtonAsButtonProps | GlassButtonAsLinkProps;
+
+declare const GlassButton: react.ForwardRefExoticComponent<GlassButtonProps & react.RefAttributes<HTMLButtonElement | HTMLAnchorElement>>;
+
+interface ThemeSwitcherProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+    /** Show the "system" (follow device) option. Defaults to true. */
+    showSystem?: boolean;
 }
 
-declare const GlassButton: ({ variant, size, fullWidth, loading, startIcon, endIcon, disabled, className, children, type, ref, ...rest }: GlassButtonProps) => react.JSX.Element;
+/** Glass segmented control for choosing light, dark or device theme. */
+declare const ThemeSwitcher: ({ showSystem, className, ...rest }: ThemeSwitcherProps) => react.JSX.Element;
 
 /** Live result of a CSS media query, e.g. useMediaQuery('(min-width: 768px)') */
 declare const useMediaQuery: (query: string) => boolean;
@@ -43,5 +62,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { GlassButton, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
-export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, ResolvedTheme, Theme };
+export { GlassButton, ThemeSwitcher, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
+export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, ResolvedTheme, Theme, ThemeSwitcherProps };

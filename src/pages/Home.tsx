@@ -1,4 +1,5 @@
-import { ThemeSwitcher } from '@meetdrop/react-ui';
+import { LogIn, Plus } from 'lucide-react';
+import { GlassButton, ThemeSwitcher } from '@meetdrop/react-ui';
 
 export const Home = () => (
   <main
@@ -29,21 +30,12 @@ export const Home = () => (
       <p style={{ margin: 0, font: 'var(--type-body-regular)', color: 'var(--text-secondary)' }}>
         Share files, chat and call directly.
       </p>
-      <button
-        type="button"
-        style={{
-          height: 'var(--control-height)',
-          padding: '0 var(--space-24)',
-          border: 0,
-          borderRadius: 'var(--radius-full)',
-          background: 'var(--brand-gradient)',
-          boxShadow: 'var(--brand-shadow)',
-          color: 'var(--on-brand)',
-          font: 'var(--type-label-button)',
-        }}
-      >
-        Test button
-      </button>
+      <div style={{ display: 'flex', gap: 'var(--space-12)', justifyContent: 'center' }}>
+        <GlassButton startIcon={<Plus />}>Create session</GlassButton>
+        <GlassButton variant="glass" startIcon={<LogIn />}>
+          Join session
+        </GlassButton>
+      </div>
     </div>
   </main>
 );

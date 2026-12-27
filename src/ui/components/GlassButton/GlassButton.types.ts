@@ -1,16 +1,41 @@
-import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-export type GlassButtonVariant = 'primary' | 'glass' | 'ghost' | 'danger';
-export type GlassButtonSize = 'sm' | 'md' | 'lg';
+export type GlassButtonVariant =
+  | 'contained'
+  | 'glass'
+  | 'outline'
+  | 'text'
+  | 'link'
+  | 'warning'
+  | 'destructive';
 
-export interface GlassButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Visual style. `glass` is the frosted translucent style. */
+export type GlassButtonSize = 'large' | 'medium' | 'small' | 'extrasmall';
+
+export type GlassButtonSeverity = 'default' | 'success';
+
+interface GlassButtonBaseProps {
   variant?: GlassButtonVariant;
   size?: GlassButtonSize;
-  fullWidth?: boolean;
-  /** Shows a spinner and disables the button. */
+  severity?: GlassButtonSeverity;
   loading?: boolean;
+  selected?: boolean;
+  disabled?: boolean;
+  fullWidth?: boolean;
+  successLabel?: string;
+  successDuration?: number;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
-  ref?: Ref<HTMLButtonElement>;
+  children?: ReactNode;
 }
+
+export type GlassButtonAsButtonProps = GlassButtonBaseProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof GlassButtonBaseProps> & {
+    href?: undefined;
+  };
+
+export type GlassButtonAsLinkProps = GlassButtonBaseProps &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof GlassButtonBaseProps> & {
+    href: string;
+  };
+
+export type GlassButtonProps = GlassButtonAsButtonProps | GlassButtonAsLinkProps;

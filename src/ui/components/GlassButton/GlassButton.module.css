@@ -1,114 +1,307 @@
 .button {
-  --bg: var(--md-color-brand);
-  --bg-hover: var(--md-color-brand-hover);
-  --fg: var(--md-color-on-brand);
-  --border: transparent;
-
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--md-space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--md-radius-md);
-  background: var(--bg);
-  color: var(--fg);
-  font: inherit;
-  font-weight: var(--md-weight-medium);
-  line-height: 1;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  width: fit-content;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    background-color var(--md-duration-fast) var(--md-ease-standard),
-    transform var(--md-duration-fast) var(--md-ease-standard),
-    box-shadow var(--md-duration-fast) var(--md-ease-standard);
+    background-color var(--duration-press) var(--ease-standard),
+    box-shadow var(--duration-press) var(--ease-standard),
+    filter var(--duration-press) var(--ease-standard),
+    opacity var(--duration-press) var(--ease-standard);
 }
 
-.button:hover:not(:disabled) {
-  background: var(--bg-hover);
+.button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--touch-target));
+  height: max(100%, var(--touch-target));
+  transform: translate(-50%, -50%);
 }
 
-.button:active:not(:disabled) {
-  transform: scale(0.97);
+.button svg {
+  flex-shrink: 0;
 }
 
 .button:focus-visible {
-  outline: none;
-  box-shadow: var(--md-focus-ring);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-.button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.large {
+  height: var(--control-height);
+  padding: 0 var(--space-24);
+  font: var(--type-label-button);
+  letter-spacing: var(--type-label-button-tracking);
 }
 
-/* Variants */
-.primary {
+.medium {
+  height: 44px;
+  padding: 0 var(--space-20);
+  font: var(--type-label-button);
+  letter-spacing: var(--type-label-button-tracking);
+}
+
+.small {
+  height: 36px;
+  padding: 0 var(--space-16);
+  font: var(--type-caption-semibold);
+}
+
+.extrasmall {
+  height: 28px;
+  padding: 0 var(--space-12);
+  gap: var(--space-4);
+  font: var(--type-label-chip);
+}
+
+.contained {
+  --button-fill: var(--brand-gradient);
+  background:
+    var(--button-fill) padding-box,
+    linear-gradient(180deg, var(--glass-edge), transparent 50%, var(--glass-edge)) border-box,
+    var(--button-fill) border-box;
+  box-shadow: var(--brand-shadow);
+  color: var(--on-brand);
 }
 
 .glass {
-  --bg: var(--md-glass-bg);
-  --bg-hover: var(--md-glass-bg-strong);
-  --fg: var(--md-color-text);
-  --border: var(--md-glass-border);
-  box-shadow: var(--md-glass-highlight), var(--md-glass-shadow);
-  backdrop-filter: blur(var(--md-glass-blur)) saturate(var(--md-glass-saturate));
-  -webkit-backdrop-filter: blur(var(--md-glass-blur)) saturate(var(--md-glass-saturate));
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--glass-edge) 60%, transparent),
+      transparent 60%
+    ),
+    var(--glass-medium);
+  -webkit-backdrop-filter: var(--glass-blur-medium) saturate(170%);
+  backdrop-filter: var(--glass-blur-medium) saturate(170%);
+  box-shadow: var(--glass-shadow-light);
 }
 
-.ghost {
-  --bg: transparent;
-  --bg-hover: var(--md-color-brand-soft);
-  --fg: var(--md-color-brand);
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    var(--text-inverse),
+    var(--glass-hairline) 45%,
+    var(--glass-edge)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
 }
 
-.danger {
-  --bg: var(--md-color-danger);
-  --bg-hover: var(--md-color-danger-hover);
-  --fg: #ffffff;
+.outline {
+  border-color: var(--glass-edge);
+  background-color: var(--glass-control);
+  background-clip: padding-box;
+  box-shadow: var(--glass-shadow-control);
 }
 
-/* Sizes */
-.sm {
-  height: 32px;
-  padding: 0 var(--md-space-3);
-  font-size: var(--md-text-sm);
+.text {
+  color: var(--brand-text);
 }
 
-.md {
-  height: 40px;
-  padding: 0 var(--md-space-4);
-  font-size: var(--md-text-md);
+.warning {
+  background-color: var(--warning-default);
+  box-shadow:
+    inset 0 1px 1px color-mix(in srgb, var(--text-inverse) 30%, transparent),
+    0 3px 10px color-mix(in srgb, var(--bg-ink) 10%, transparent);
+  color: var(--on-brand);
 }
 
-.lg {
-  height: 48px;
-  padding: 0 var(--md-space-5);
-  font-size: var(--md-text-lg);
+.destructive {
+  background-color: var(--error-default);
+  box-shadow:
+    inset 0 1px 1px color-mix(in srgb, var(--text-inverse) 30%, transparent),
+    0 3px 10px color-mix(in srgb, var(--bg-ink) 10%, transparent);
+  color: var(--text-inverse);
+}
+
+.contained.selected {
+  --button-fill: var(--brand-gradient-pressed);
+  box-shadow: var(--brand-shadow-pressed);
+}
+
+.glass.selected,
+.outline.selected,
+.text.selected {
+  border-color: var(--brand-default);
+  background-color: var(--glass-pressed);
+  color: var(--brand-text);
+}
+
+.warning.selected,
+.destructive.selected {
+  filter: brightness(0.88);
+}
+
+@media (hover: hover) {
+  .contained.interactive:hover {
+    --button-fill: var(--brand-gradient-hover);
+    box-shadow: var(--brand-shadow-hover);
+  }
+
+  .glass.interactive:hover:not(.selected, .success) {
+    background-color: color-mix(in srgb, var(--glass-medium), var(--text-inverse) 20%);
+  }
+
+  .outline.interactive:hover:not(.selected, .success) {
+    background-color: color-mix(in srgb, var(--glass-control), var(--text-inverse) 20%);
+  }
+
+  .text.interactive:hover:not(.selected, .success) {
+    background-color: var(--glass-selected);
+  }
+
+  .warning.interactive:hover,
+  .destructive.interactive:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.contained.interactive:active {
+  --button-fill: var(--brand-gradient-pressed);
+  box-shadow: var(--brand-shadow-pressed);
+}
+
+.glass.interactive:active,
+.outline.interactive:active,
+.text.interactive:active,
+.warning.interactive:active,
+.destructive.interactive:active {
+  opacity: 0.82;
+}
+
+.contained.success,
+.warning.success,
+.destructive.success {
+  --button-fill: var(--brand-gradient);
+  background:
+    var(--button-fill) padding-box,
+    linear-gradient(180deg, var(--glass-edge), transparent 50%, var(--glass-edge)) border-box,
+    var(--button-fill) border-box;
+  box-shadow: var(--brand-shadow);
+  color: var(--on-brand);
+  filter: none;
+}
+
+.glass.success,
+.outline.success,
+.text.success {
+  background-color: var(--success-tint);
+  color: var(--success-text);
+}
+
+.link {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.link::after {
+  width: 100%;
+  height: calc(100% + var(--space-16));
+}
+
+.link.selected {
+  font-weight: var(--weight-bold);
+}
+
+.link.interactive:hover {
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: 2px;
+}
+
+.link.interactive:active {
+  opacity: 0.82;
+}
+
+.link.success {
+  color: var(--success-text);
+}
+
+.link.disabled {
+  text-decoration: none;
 }
 
 .fullWidth {
   width: 100%;
 }
 
-.loading {
+.button.loading {
   cursor: progress;
 }
 
-.label {
-  white-space: nowrap;
+.button.disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+  color: var(--text-secondary);
+  filter: none;
+  opacity: 1;
+}
+
+.contained.disabled,
+.warning.disabled,
+.destructive.disabled {
+  background: var(--glass-selected);
+}
+
+.glass.disabled {
+  opacity: 0.6;
+}
+
+.outline.disabled {
+  background-color: var(--glass-control);
+  opacity: 0.6;
+}
+
+.text.disabled {
+  background-color: transparent;
+  text-decoration: none;
 }
 
 .spinner {
-  width: 1em;
-  height: 1em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: var(--md-radius-full);
-  animation: spin 0.7s linear infinite;
+  animation: spin 800ms linear infinite;
 }
 
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2400ms;
   }
 }

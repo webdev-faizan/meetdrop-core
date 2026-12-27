@@ -27,5 +27,5 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src/core", "src/ui", "src/vite-env.d.ts"],
-  "exclude": ["**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx"]
+  "exclude": ["**/*.stories.tsx", "**/*.example.tsx", "**/*.test.ts", "**/*.test.tsx"]
 }
