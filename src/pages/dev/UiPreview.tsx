@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GlassButton, ThemeSwitcher, Wallpaper, type WallpaperVariant } from '@meetdrop/react-ui';
 import { GlassButtonExample } from '@/ui/components/GlassButton/GlassButton.example';
+import { GlassIconButtonExample } from '@/ui/components/GlassIconButton/GlassIconButton.example';
 import { GlassInputExample } from '@/ui/components/GlassInput/GlassInput.example';
 
 const wallpapers: WallpaperVariant[] = ['default', 'soft'];
@@ -36,6 +37,7 @@ export const UiPreview = () => {
       </header>
 
       <GlassButtonExample />
+      <GlassIconButtonExample />
       <GlassInputExample />
     </Wallpaper>
   );

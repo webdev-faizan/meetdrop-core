@@ -39,6 +39,30 @@
   --brand-shadow-hover:
     inset 0 1px 6px rgb(255 255 255 / 35%), 0 6px 18px -2px rgb(93 179 36 / 46%);
   --brand-shadow-pressed: inset 0 2px 6px rgb(29 79 10 / 28%), 0 6px 18px -2px rgb(93 179 36 / 16%);
+
+  --glass-raised: linear-gradient(180deg, rgb(255 255 255 / 98%), rgb(255 255 255 / 70%));
+  --glass-raised-hover: linear-gradient(180deg, rgb(255 255 255 / 100%), rgb(255 255 255 / 92%));
+  --glass-raised-rim: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 100%),
+    rgb(255 255 255 / 55%) 50%,
+    rgb(255 255 255 / 100%)
+  );
+  --glass-raised-shadow:
+    inset 0 -3px 6px rgb(11 42 16 / 5%), 0 1px 2px rgb(11 42 16 / 10%),
+    0 6px 16px rgb(11 42 16 / 12%);
+
+  --glass-on: linear-gradient(180deg, #8bdb4f, #6ec531);
+  --glass-on-hover: linear-gradient(180deg, #9de862, #7bd23c);
+  --glass-on-text: #111827;
+
+  --tooltip-fill: #111827;
+  --tooltip-text: #ffffff;
+  --tooltip-shadow: 0 6px 16px rgb(8 38 13 / 20%);
+
+  --danger-gradient: linear-gradient(180deg, #ff6a61, #f0342b);
+  --danger-gradient-hover: linear-gradient(180deg, #ff7d75, #f5483f);
+  --danger-shadow: inset 0 1px 5px rgb(255 255 255 / 28%), 0 6px 16px rgb(217 42 34 / 35%);
 }
 
 [data-theme='dark'] {
@@ -71,6 +95,23 @@
   --glass-shadow-strong: inset 0 1px 1px rgb(255 255 255 / 25%), 0 24px 64px rgb(8 36 13 / 40%);
   --glass-shadow-menu: 0 18px 50px -6px rgb(0 20 5 / 40%);
   --glass-shadow-control: inset 0 1px 1px rgb(255 255 255 / 25%), 0 3px 10px rgb(8 36 13 / 24%);
+
+  --glass-raised: linear-gradient(180deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 13%));
+  --glass-raised-hover: linear-gradient(180deg, rgb(255 255 255 / 40%), rgb(255 255 255 / 22%));
+  --glass-raised-rim: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 75%),
+    rgb(255 255 255 / 8%) 50%,
+    rgb(255 255 255 / 40%)
+  );
+  --glass-raised-shadow: inset 0 1px 3px rgb(255 255 255 / 18%), 0 4px 14px rgb(0 0 0 / 22%);
+
+  --glass-on: linear-gradient(180deg, #ffffff, #eef1ee);
+  --glass-on-hover: linear-gradient(180deg, #ffffff, #ffffff);
+  --glass-on-text: #111827;
+
+  --tooltip-fill: rgb(243 247 239 / 96%);
+  --tooltip-text: #111827;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

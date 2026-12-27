@@ -74,13 +74,13 @@ interface GlassInputTextValueProps {
     onValueChange?: (value: string) => void;
     showCount?: boolean;
 }
-type ManagedProps = keyof GlassInputBaseProps | keyof GlassInputTextValueProps | 'children';
-type GlassInputTextProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<InputHTMLAttributes<HTMLInputElement>, ManagedProps | 'type'> & {
+type ManagedProps$1 = keyof GlassInputBaseProps | keyof GlassInputTextValueProps | 'children';
+type GlassInputTextProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<InputHTMLAttributes<HTMLInputElement>, ManagedProps$1 | 'type'> & {
     variant?: 'text';
     type?: GlassInputType;
     maxRows?: undefined;
 };
-type GlassInputTextareaProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, ManagedProps> & {
+type GlassInputTextareaProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, ManagedProps$1> & {
     variant: 'textarea';
     maxRows?: number;
 };
@@ -122,6 +122,36 @@ interface WallpaperProps extends HTMLAttributes<HTMLDivElement> {
 
 declare const Wallpaper: react.ForwardRefExoticComponent<WallpaperProps & react.RefAttributes<HTMLDivElement>>;
 
+type GlassIconButtonVariant = 'glass' | 'contained' | 'outline' | 'text' | 'warning' | 'destructive';
+type GlassIconButtonSize = 'large' | 'medium' | 'small' | 'extrasmall';
+type GlassIconButtonTooltipSide = 'top' | 'bottom' | 'left' | 'right';
+interface GlassIconButtonBaseProps {
+    label: string;
+    children: ReactNode;
+    variant?: GlassIconButtonVariant;
+    size?: GlassIconButtonSize;
+    selected?: boolean;
+    selectedIcon?: ReactNode;
+    loading?: boolean;
+    disabled?: boolean;
+    badge?: number | boolean;
+    badgeMax?: number;
+    badgeLabel?: string;
+    tooltip?: string | false;
+    tooltipSide?: GlassIconButtonTooltipSide;
+}
+type ManagedProps = keyof GlassIconButtonBaseProps | 'aria-label';
+type GlassIconButtonAsButtonProps = GlassIconButtonBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, ManagedProps> & {
+    href?: undefined;
+};
+type GlassIconButtonAsLinkProps = GlassIconButtonBaseProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, ManagedProps> & {
+    href: string;
+};
+type GlassIconButtonProps = GlassIconButtonAsButtonProps | GlassIconButtonAsLinkProps;
+
+type IconButtonElement = HTMLButtonElement | HTMLAnchorElement;
+declare const GlassIconButton: react.ForwardRefExoticComponent<GlassIconButtonProps & react.RefAttributes<IconButtonElement>>;
+
 /** Live result of a CSS media query, e.g. useMediaQuery('(min-width: 768px)') */
 declare const useMediaQuery: (query: string) => boolean;
 
@@ -147,5 +177,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { GlassButton, GlassInput, ThemeSwitcher, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
-export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, ResolvedTheme, Theme, ThemeSwitcherProps, WallpaperProps, WallpaperVariant };
+export { GlassButton, GlassIconButton, GlassInput, ThemeSwitcher, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
+export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, ResolvedTheme, Theme, ThemeSwitcherProps, WallpaperProps, WallpaperVariant };
