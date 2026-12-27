@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, RefObject } from 'react';
+import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, ReactElement, RefObject } from 'react';
 export { cn } from '@meetdrop/core';
 
 type GlassVariant = 'light' | 'medium' | 'strong' | 'overlay' | 'cell';
@@ -87,13 +87,13 @@ interface GlassInputTextValueProps {
     onValueChange?: (value: string) => void;
     showCount?: boolean;
 }
-type ManagedProps$1 = keyof GlassInputBaseProps | keyof GlassInputTextValueProps | 'children';
-type GlassInputTextProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<InputHTMLAttributes<HTMLInputElement>, ManagedProps$1 | 'type'> & {
+type ManagedProps$2 = keyof GlassInputBaseProps | keyof GlassInputTextValueProps | 'children';
+type GlassInputTextProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<InputHTMLAttributes<HTMLInputElement>, ManagedProps$2 | 'type'> & {
     variant?: 'text';
     type?: GlassInputType;
     maxRows?: undefined;
 };
-type GlassInputTextareaProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, ManagedProps$1> & {
+type GlassInputTextareaProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, ManagedProps$2> & {
     variant: 'textarea';
     maxRows?: number;
 };
@@ -153,17 +153,148 @@ interface GlassIconButtonBaseProps {
     tooltip?: string | false;
     tooltipSide?: GlassIconButtonTooltipSide;
 }
-type ManagedProps = keyof GlassIconButtonBaseProps | 'aria-label';
-type GlassIconButtonAsButtonProps = GlassIconButtonBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, ManagedProps> & {
+type ManagedProps$1 = keyof GlassIconButtonBaseProps | 'aria-label';
+type GlassIconButtonAsButtonProps = GlassIconButtonBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, ManagedProps$1> & {
     href?: undefined;
 };
-type GlassIconButtonAsLinkProps = GlassIconButtonBaseProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, ManagedProps> & {
+type GlassIconButtonAsLinkProps = GlassIconButtonBaseProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, ManagedProps$1> & {
     href: string;
 };
 type GlassIconButtonProps = GlassIconButtonAsButtonProps | GlassIconButtonAsLinkProps;
 
 type IconButtonElement = HTMLButtonElement | HTMLAnchorElement;
 declare const GlassIconButton: react.ForwardRefExoticComponent<GlassIconButtonProps & react.RefAttributes<IconButtonElement>>;
+
+type ChoiceSize = 'medium' | 'small';
+interface ChoiceProps {
+    label?: ReactNode;
+    description?: ReactNode;
+    error?: ReactNode;
+    size?: ChoiceSize;
+    card?: boolean;
+    controlSide?: 'start' | 'end';
+    className?: string;
+}
+
+interface CheckboxProps extends ChoiceProps, Omit<InputHTMLAttributes<HTMLInputElement>, keyof ChoiceProps | 'type'> {
+    indeterminate?: boolean;
+    onCheckedChange?: (checked: boolean) => void;
+}
+
+declare const Checkbox: react.ForwardRefExoticComponent<CheckboxProps & react.RefAttributes<HTMLInputElement>>;
+
+interface GlassSwitchProps extends ChoiceProps, Omit<InputHTMLAttributes<HTMLInputElement>, keyof ChoiceProps | 'type'> {
+    loading?: boolean;
+    onCheckedChange?: (checked: boolean) => void;
+}
+
+declare const GlassSwitch: react.ForwardRefExoticComponent<GlassSwitchProps & react.RefAttributes<HTMLInputElement>>;
+
+interface RadioButtonProps extends ChoiceProps, Omit<InputHTMLAttributes<HTMLInputElement>, keyof ChoiceProps | 'type' | 'value'> {
+    value: string;
+}
+interface RadioOption {
+    value: string;
+    label: ReactNode;
+    description?: ReactNode;
+    disabled?: boolean;
+}
+interface RadioGroupProps {
+    label?: ReactNode;
+    helperText?: ReactNode;
+    error?: ReactNode;
+    options?: RadioOption[];
+    children?: ReactNode;
+    name?: string;
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string) => void;
+    orientation?: 'vertical' | 'horizontal';
+    size?: ChoiceSize;
+    card?: boolean;
+    controlSide?: 'start' | 'end';
+    disabled?: boolean;
+    required?: boolean;
+    className?: string;
+    'aria-label'?: string;
+}
+
+declare const RadioButton: react.ForwardRefExoticComponent<RadioButtonProps & react.RefAttributes<HTMLInputElement>>;
+
+declare const RadioGroup: ({ label, helperText, error, options, children, name, value: valueProp, defaultValue, onValueChange, orientation, size, card, controlSide, disabled, required, className, "aria-label": ariaLabel, }: RadioGroupProps) => react.JSX.Element;
+
+type ManagedProps = 'children' | 'defaultValue' | 'max' | 'min' | 'size' | 'step' | 'type' | 'value';
+interface GlassSliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>, ManagedProps> {
+    label?: ReactNode;
+    helperText?: ReactNode;
+    value?: number;
+    defaultValue?: number;
+    min?: number;
+    max?: number;
+    step?: number;
+    onValueChange?: (value: number) => void;
+    onValueCommit?: (value: number) => void;
+    formatValue?: (value: number) => string;
+    showValue?: boolean;
+    showLimits?: boolean;
+    startIcon?: ReactNode;
+    endIcon?: ReactNode;
+    card?: boolean;
+}
+
+declare const GlassSlider: react.ForwardRefExoticComponent<GlassSliderProps & react.RefAttributes<HTMLInputElement>>;
+
+type GlassPopoverSide = 'top' | 'bottom' | 'left' | 'right';
+type GlassPopoverAlign = 'start' | 'center' | 'end';
+type GlassPopoverReason = 'trigger' | 'hover' | 'escape' | 'outside' | 'blur' | 'select';
+interface GlassPopoverRenderProps {
+    close: () => void;
+}
+interface GlassPopoverProps {
+    label: string;
+    children: ReactNode | ((props: GlassPopoverRenderProps) => ReactNode);
+    trigger?: ReactElement;
+    anchorRef?: RefObject<HTMLElement | null>;
+    role?: 'dialog' | 'menu';
+    openOn?: 'click' | 'hover';
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean, reason: GlassPopoverReason) => void;
+    side?: GlassPopoverSide;
+    align?: GlassPopoverAlign;
+    offset?: number;
+    screenMargin?: number;
+    matchWidth?: boolean;
+    width?: number | string;
+    maxHeight?: number;
+    openDelay?: number;
+    closeDelay?: number;
+    autoFocus?: boolean;
+    restoreFocus?: boolean;
+    closeOnOutside?: boolean;
+    closeOnEscape?: boolean;
+    disabled?: boolean;
+    className?: string;
+}
+interface MenuItemProps {
+    children: ReactNode;
+    description?: ReactNode;
+    startIcon?: ReactNode;
+    endIcon?: ReactNode;
+    selected?: boolean;
+    disabled?: boolean;
+    destructive?: boolean;
+    keepOpen?: boolean;
+    href?: string;
+    target?: string;
+    onSelect?: () => void;
+    className?: string;
+}
+
+declare const GlassPopover: ({ label, children, trigger, anchorRef, role, openOn, open: openProp, defaultOpen, onOpenChange, side, align, offset, screenMargin, matchWidth, width, maxHeight, openDelay, closeDelay, autoFocus, restoreFocus, closeOnOutside, closeOnEscape, disabled, className, }: GlassPopoverProps) => react.JSX.Element;
+
+declare const MenuItem: ({ children, description, startIcon, endIcon, selected, disabled, destructive, keepOpen, href, target, onSelect, className, }: MenuItemProps) => react.JSX.Element;
+declare const MenuSeparator: () => react.JSX.Element;
 
 /** Live result of a CSS media query, e.g. useMediaQuery('(min-width: 768px)') */
 declare const useMediaQuery: (query: string) => boolean;
@@ -190,5 +321,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { Glass, GlassButton, GlassIconButton, GlassInput, ThemeSwitcher, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
-export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassPadding, GlassProps, GlassRadius, GlassVariant, ResolvedTheme, Theme, ThemeSwitcherProps, WallpaperProps, WallpaperVariant };
+export { Checkbox, Glass, GlassButton, GlassIconButton, GlassInput, GlassPopover, GlassSlider, GlassSwitch, MenuItem, MenuSeparator, RadioButton, RadioGroup, ThemeSwitcher, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
+export type { CheckboxProps, ChoiceProps, ChoiceSize, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSliderProps, GlassSwitchProps, GlassVariant, MenuItemProps, RadioButtonProps, RadioGroupProps, RadioOption, ResolvedTheme, Theme, ThemeSwitcherProps, WallpaperProps, WallpaperVariant };

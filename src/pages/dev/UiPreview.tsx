@@ -5,6 +5,7 @@ import { GlassButtonExample } from '@/ui/components/GlassButton/GlassButton.exam
 import { GlassIconButtonExample } from '@/ui/components/GlassIconButton/GlassIconButton.example';
 import { GlassInputExample } from '@/ui/components/GlassInput/GlassInput.example';
 import { FormExample } from '@/ui/components/Form/Form.example';
+import { GlassPopoverExample } from '@/ui/components/GlassPopover/GlassPopover.example';
 
 const wallpapers: WallpaperVariant[] = ['default', 'soft'];
 
@@ -43,6 +44,7 @@ export const UiPreview = () => {
       <GlassIconButtonExample />
       <GlassInputExample />
       <FormExample />
+      <GlassPopoverExample />
     </Wallpaper>
   );
 };
