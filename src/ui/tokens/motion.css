@@ -1,17 +1,18 @@
 :root {
-  --md-duration-fast: 120ms;
-  --md-duration-normal: 200ms;
-  --md-duration-slow: 320ms;
+  --duration-press: 100ms;
+  --duration-fade: 200ms;
+  --duration-sheet: 300ms;
 
-  --md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --md-ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --md-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --sheet-offset: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --md-duration-fast: 0ms;
-    --md-duration-normal: 0ms;
-    --md-duration-slow: 0ms;
+    --duration-fade: 100ms;
+    --duration-sheet: 100ms;
+    --sheet-offset: 0%;
   }
 }

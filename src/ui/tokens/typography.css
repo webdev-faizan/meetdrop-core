@@ -1,18 +1,53 @@
 :root {
-  --md-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --md-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --md-text-xs: 12px;
-  --md-text-sm: 13px;
-  --md-text-md: 14px;
-  --md-text-lg: 16px;
-  --md-text-xl: 20px;
-  --md-text-2xl: 24px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
 
-  --md-weight-regular: 400;
-  --md-weight-medium: 500;
-  --md-weight-semibold: 600;
+  --type-display: 700 3.5rem / 3.75rem var(--font-sans);
+  --type-display-tracking: -0.022em;
 
-  --md-leading-tight: 1.2;
-  --md-leading-normal: 1.5;
+  --type-title-large: 700 2.125rem / 2.5625rem var(--font-sans);
+  --type-title-large-tracking: -0.012em;
+
+  --type-title-secondary: 600 1.375rem / 1.75rem var(--font-sans);
+  --type-title-secondary-tracking: -0.008em;
+
+  --type-title-active: 600 1.0625rem / 1.375rem var(--font-sans);
+  --type-title-active-tracking: -0.004em;
+
+  --type-heading-18: 600 1.125rem / 1.5rem var(--font-sans);
+  --type-heading-18-tracking: -0.004em;
+
+  --type-heading-16: 600 1rem / 1.375rem var(--font-sans);
+  --type-heading-16-tracking: -0.002em;
+
+  --type-body-regular: 400 1rem / 1.375rem var(--font-sans);
+  --type-body-medium: 500 1rem / 1.375rem var(--font-sans);
+  --type-body-semibold: 600 1rem / 1.375rem var(--font-sans);
+  --type-body-bold: 700 1rem / 1.375rem var(--font-sans);
+  --type-body-tracking: -0.002em;
+
+  --type-label-button: 600 1rem / 1.375rem var(--font-sans);
+  --type-label-button-tracking: -0.002em;
+
+  --type-row: 400 1.0625rem / 1.375rem var(--font-sans);
+  --type-row-tracking: -0.016em;
+
+  --type-caption-regular: 400 0.8125rem / 1.125rem var(--font-sans);
+  --type-caption-semibold: 600 0.8125rem / 1.125rem var(--font-sans);
+  --type-caption-bold: 700 0.8125rem / 1.125rem var(--font-sans);
+
+  --type-small: 400 0.75rem / 1rem var(--font-sans);
+  --type-label-chip: 600 0.75rem / 1rem var(--font-sans);
+  --type-badge: 600 0.6875rem / 0.875rem var(--font-sans);
+  --type-micro: 500 0.6875rem / 0.8125rem var(--font-sans);
+
+  --type-otp-digit: 600 2rem / 2.5rem var(--font-sans);
+  --type-mono: 400 0.875rem / 1.25rem var(--font-mono);
 }

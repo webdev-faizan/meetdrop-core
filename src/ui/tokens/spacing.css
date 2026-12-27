@@ -1,12 +1,42 @@
 :root {
-  --md-space-0: 0;
-  --md-space-1: 4px;
-  --md-space-2: 8px;
-  --md-space-3: 12px;
-  --md-space-4: 16px;
-  --md-space-5: 20px;
-  --md-space-6: 24px;
-  --md-space-8: 32px;
-  --md-space-10: 40px;
-  --md-space-12: 48px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  --touch-target: 44px;
+  --control-height: 50px;
+
+  --page-edge: 16px;
+  --content-max: 1440px;
+  --sidebar-width: 76px;
+  --tab-bar-space: 96px;
+
+  --popup-min: 320px;
+  --popup-max: 520px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-edge: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-edge: 16px;
+    --tab-bar-space: 0px;
+  }
 }
