@@ -1,0 +1,61 @@
+.track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--glass-selected);
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform: translateX(calc((var(--progress) - 1) * 100%));
+  transition: transform var(--duration-fade) linear;
+}
+
+.brand .fill {
+  background-color: var(--brand-default);
+}
+
+.warning .fill {
+  background-color: var(--warning-default);
+}
+
+.error .fill {
+  background-color: var(--error-default);
+}
+
+.unknown .fill {
+  width: 40%;
+  transform: none;
+  animation: slide 1.2s var(--ease-standard) infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+
+  .unknown .fill {
+    width: 100%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+}

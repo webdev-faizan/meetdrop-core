@@ -1,0 +1,24 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--text-primary);
+}
+
+.mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand {
+  fill: var(--brand-default);
+}
+
+.home {
+  fill: var(--text-inverse);
+}
+
+.name {
+  font: var(--type-title-secondary);
+  letter-spacing: var(--type-title-secondary-tracking);
+}

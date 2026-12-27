@@ -1,0 +1,214 @@
+.link {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--duration-press) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--error-default);
+  color: var(--text-inverse);
+  font: var(--type-badge);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  top: -2px;
+  left: 16px;
+  width: 9px;
+  min-width: 9px;
+  height: 9px;
+  padding: 0;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .link:hover:not(.active) {
+    background-color: var(--glass-selected);
+  }
+}
+
+.sidebar {
+  composes: medium from '../../components/Glass/Glass.module.css';
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--sidebar-width);
+  height: 100%;
+  padding: var(--space-24) var(--space-12) var(--space-16);
+  border-radius: var(--radius-2xl);
+}
+
+.sidebarLogo {
+  flex-shrink: 0;
+  padding-bottom: var(--space-24);
+}
+
+.sidebarNav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebarFooter {
+  flex-shrink: 0;
+  padding-top: var(--space-8);
+}
+
+.iconOnly {
+  width: 50px;
+  height: 50px;
+  color: var(--brand-text);
+}
+
+.iconOnly.active {
+  background: var(--glass-raised);
+}
+
+.tablet {
+  composes: medium from '../../components/Glass/Glass.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 56px;
+  padding: 3px 3px 3px var(--space-16);
+  border-radius: var(--radius-full);
+}
+
+.tabletNav {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding-left: var(--space-8);
+}
+
+.tablet .link {
+  flex: 1 1 0;
+  gap: 6px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 var(--space-4);
+  font: var(--type-caption-semibold);
+  font-weight: var(--weight-medium);
+}
+
+.tablet .icon {
+  color: var(--brand-text);
+}
+
+.tablet .icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tablet .badge {
+  top: -7px;
+  left: 10px;
+}
+
+.tablet .active {
+  background: var(--glass-raised);
+  font-weight: var(--weight-semibold);
+}
+
+.phone {
+  display: flex;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 480px;
+}
+
+.phoneTabs {
+  composes: medium from '../../components/Glass/Glass.module.css';
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 64px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+}
+
+.phoneSeparate {
+  composes: medium from '../../components/Glass/Glass.module.css';
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+}
+
+.phoneSeparateActive {
+  background: var(--glass-strong);
+}
+
+.phone .link {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  font: var(--type-micro);
+}
+
+.phone .active {
+  background-color: var(--glass-selected);
+  color: var(--brand-text);
+}
+
+.phoneSeparate .active {
+  background-color: transparent;
+}

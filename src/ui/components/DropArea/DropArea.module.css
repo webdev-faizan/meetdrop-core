@@ -1,0 +1,140 @@
+.area {
+  composes: medium from '../Glass/Glass.module.css';
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+  width: 100%;
+  min-height: 320px;
+  padding: var(--space-32);
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  text-align: center;
+  transition: background-color var(--duration-press) var(--ease-standard);
+}
+
+.compact {
+  min-height: 0;
+  padding: var(--space-24);
+}
+
+.area::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed var(--brand-text);
+  border-radius: calc(var(--radius-2xl) - 8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-press) var(--ease-standard);
+}
+
+.over {
+  background-color: color-mix(
+    in srgb,
+    var(--glass-medium),
+    var(--brand-default) 24%
+  );
+}
+
+.over::after {
+  opacity: 1;
+}
+
+.over > * {
+  pointer-events: none;
+}
+
+.rings {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 160px;
+}
+
+.rings::before,
+.rings::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 1px solid var(--brand-default);
+  border-radius: var(--radius-full);
+  animation: ring 2.8s ease-out infinite;
+}
+
+.rings::after {
+  animation-delay: 1.4s;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 480px;
+}
+
+.title {
+  font: var(--type-title-large);
+  letter-spacing: var(--type-title-large-tracking);
+  text-wrap: balance;
+}
+
+.compact .title {
+  font: var(--type-title-secondary);
+  letter-spacing: var(--type-title-secondary-tracking);
+}
+
+.description {
+  color: var(--text-secondary);
+  font: var(--type-body-regular);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.disabled .message,
+.disabled .rings {
+  opacity: 0.5;
+}
+
+@keyframes ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.72);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@media (max-width: 767px) {
+  .area {
+    min-height: 260px;
+    padding: var(--space-24) var(--space-16);
+  }
+
+  .compact {
+    min-height: 0;
+  }
+
+  .title {
+    font: var(--type-title-secondary);
+    letter-spacing: var(--type-title-secondary-tracking);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rings::before,
+  .rings::after {
+    animation: none;
+  }
+
+  .rings::after {
+    transform: scale(1.4);
+    opacity: 0.5;
+  }
+}

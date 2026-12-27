@@ -1,5 +1,13 @@
 import { useState } from 'react';
 import { GlassButton, ThemeSwitcher, Wallpaper, type WallpaperVariant } from '@meetdrop/react-ui';
+import { LayoutExample } from '@/ui/layout/Layout.example';
+import { DropAreaExample } from '@/ui/components/DropArea/DropArea.example';
+import { GroupedListExample } from '@/ui/components/GroupedList/GroupedList.example';
+import { QrCodeExample } from '@/ui/components/QrCode/QrCode.example';
+import { ProgressBarExample } from '@/ui/components/ProgressBar/ProgressBar.example';
+import { SkeletonExample } from '@/ui/components/Skeleton/Skeleton.example';
+import { EmptyStateExample } from '@/ui/components/EmptyState/EmptyState.example';
+import { LogoExample } from '@/ui/components/Logo/Logo.example';
 import { GlassToastExample } from '@/ui/components/GlassToast/GlassToast.example';
 import { GlassDialogExample } from '@/ui/components/GlassDialog/GlassDialog.example';
 import { GlassCalendarExample } from '@/ui/components/GlassCalendar/GlassCalendar.example';
@@ -51,6 +59,14 @@ export const UiPreview = () => {
       </header>
 
       {/* Newest first — add each new component's example at the TOP of this list */}
+      <LayoutExample />
+      <DropAreaExample />
+      <GroupedListExample />
+      <QrCodeExample />
+      <ProgressBarExample />
+      <SkeletonExample />
+      <EmptyStateExample />
+      <LogoExample />
       <GlassToastExample />
       <GlassDialogExample />
       <GlassCalendarExample />
