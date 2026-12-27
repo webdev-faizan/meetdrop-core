@@ -18,10 +18,8 @@
     /* Path aliases */
     "baseUrl": "./src",
     "paths": {
-      "components/*": ["components/*"],
-      "styles/*": ["styles/*"],
       "@meetdrop/core": ["core"],
-      "@meetdrop/react-ui": ["react-ui"]
+      "@meetdrop/react-ui": ["ui"]
     },
 
     /* Linting */

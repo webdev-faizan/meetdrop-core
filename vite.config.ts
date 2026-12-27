@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import path from 'path';
 import react from '@vitejs/plugin-react';
@@ -11,7 +12,7 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: /^@meetdrop\/core$/, replacement: path.resolve(__dirname, 'src/core') },
-      { find: /^@meetdrop\/react-ui$/, replacement: path.resolve(__dirname, 'src/react-ui') },
+      { find: /^@meetdrop\/react-ui$/, replacement: path.resolve(__dirname, 'src/ui') },
     ],
   },
 
@@ -48,5 +49,9 @@ export default defineConfig({
   },
   esbuild: {
     logOverride: { 'css-syntax-error': 'silent' },
+  },
+  test: {
+    environment: 'jsdom',
+    css: { modules: { classNameStrategy: 'non-scoped' } },
   },
 });

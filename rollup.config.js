@@ -4,6 +4,7 @@ import typescript from '@rollup/plugin-typescript';
 import terser from '@rollup/plugin-terser';
 import { dts } from 'rollup-plugin-dts';
 import postcss from 'rollup-plugin-postcss';
+import postcssImport from 'postcss-import';
 import { readFileSync } from 'fs';
 
 /**
@@ -27,7 +28,7 @@ const libraries = [
   },
   {
     name: '@meetdrop/react-ui',
-    folder: 'react-ui',
+    folder: 'ui',
     description: 'React component library for MeetDrop',
     dependencies: { '@meetdrop/core': `^${version}` },
     peerDependencies: { react: '>=19', 'react-dom': '>=19' },
@@ -63,7 +64,7 @@ const packageFiles = lib => ({
 
 export default libraries.flatMap(lib => {
   const input = `src/${lib.folder}/index.ts`;
-  const outDir = `dist-lib/${lib.folder}`;
+  const outDir = `dist-lib/${lib.name.split('/')[1]}`;
   const externalNames = [
     ...Object.keys(lib.dependencies),
     ...Object.keys(lib.peerDependencies),
@@ -82,7 +83,7 @@ export default libraries.flatMap(lib => {
         resolve({ extensions: ['.js', '.jsx', '.ts', '.tsx'], dedupe: ['react', 'react-dom'] }),
         commonjs(),
         typescript({ tsconfig, outDir, declaration: false, declarationDir: undefined, noEmitOnError: false }),
-        postcss(),
+        postcss({ plugins: [postcssImport()], autoModules: true }),
         terser(),
       ],
       external: isExternal,

@@ -1,0 +1,17 @@
+@import './tokens/index.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font-sans);
+  font-size: var(--md-text-md);
+  line-height: var(--md-leading-normal);
+  color: var(--md-color-text);
+  background: var(--md-color-bg);
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import 'styles/fonts.css';
-import 'styles/index.css';
+import { initTheme } from '@meetdrop/react-ui';
 import { App } from './App.tsx';
+
+initTheme();
 
 createRoot(document.getElementById('root')!).render(<App />);

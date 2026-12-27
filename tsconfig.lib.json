@@ -17,7 +17,7 @@
     "baseUrl": "src",
     "paths": {
       "@meetdrop/core": ["core"],
-      "@meetdrop/react-ui": ["react-ui"]
+      "@meetdrop/react-ui": ["ui"]
     },
 
     "strict": true,
@@ -26,6 +26,6 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/core", "src/react-ui"],
+  "include": ["src/core", "src/ui", "src/vite-env.d.ts"],
   "exclude": ["**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx"]
 }

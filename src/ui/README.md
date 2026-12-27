@@ -17,24 +17,35 @@ yarn add @meetdrop/react-ui
 ## Usage
 
 ```tsx
-import { Button } from '@meetdrop/react-ui';
+import { GlassButton } from '@meetdrop/react-ui';
 
 export const Example = () => (
-  <Button variant="primary" size="md" onClick={() => console.log('clicked')}>
+  <GlassButton variant="glass" size="md" onClick={() => console.log('clicked')}>
     Send file
-  </Button>
+  </GlassButton>
 );
 ```
 
-Styles are bundled with the components and injected automatically — no separate CSS import is needed.
+Styles and design tokens (CSS variables prefixed `--md-`) are bundled and injected automatically — no separate CSS import is needed.
+
+### Theme
+
+```ts
+import { initTheme, setTheme, useTheme } from '@meetdrop/react-ui';
+
+initTheme();          // once at startup: applies saved or system theme
+setTheme('dark');     // 'light' | 'dark' | 'system'
+
+const { theme, resolvedTheme, setTheme } = useTheme(); // inside components
+```
 
 ## Components
 
-### Button
+### GlassButton
 
 | Prop        | Type                                              | Default     |
 | ----------- | ------------------------------------------------- | ----------- |
-| `variant`   | `'primary' \| 'secondary' \| 'ghost' \| 'danger'` | `'primary'` |
+| `variant`   | `'primary' \| 'glass' \| 'ghost' \| 'danger'`     | `'primary'` |
 | `size`      | `'sm' \| 'md' \| 'lg'`                            | `'md'`      |
 | `fullWidth` | `boolean`                                         | `false`     |
 | `loading`   | `boolean` — shows a spinner and disables          | `false`     |
@@ -43,3 +54,11 @@ Styles are bundled with the components and injected automatically — no separat
 | `ref`       | `Ref<HTMLButtonElement>`                          | —           |
 
 All native `<button>` attributes are also supported.
+
+## Hooks
+
+| Hook                         | Description                                      |
+| ---------------------------- | ------------------------------------------------ |
+| `useMediaQuery(query)`       | Live `boolean` for a CSS media query             |
+| `useFocusTrap(ref, active?)` | Keeps Tab focus inside an element (sheets, etc.) |
+| `useTheme()`                 | Current theme and setter                         |

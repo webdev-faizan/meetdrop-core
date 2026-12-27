@@ -1,0 +1,20 @@
+:root,
+[data-theme='light'] {
+  --md-glass-bg: rgba(255, 255, 255, 0.55);
+  --md-glass-bg-strong: rgba(255, 255, 255, 0.75);
+  --md-glass-border: rgba(255, 255, 255, 0.6);
+  --md-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --md-glass-shadow: 0 8px 30px rgba(31, 41, 55, 0.08);
+  --md-glass-blur: 16px;
+  --md-glass-saturate: 160%;
+}
+
+[data-theme='dark'] {
+  --md-glass-bg: rgba(30, 30, 42, 0.5);
+  --md-glass-bg-strong: rgba(30, 30, 42, 0.72);
+  --md-glass-border: rgba(255, 255, 255, 0.1);
+  --md-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --md-glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --md-glass-blur: 18px;
+  --md-glass-saturate: 140%;
+}

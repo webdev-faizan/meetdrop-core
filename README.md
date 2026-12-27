@@ -18,7 +18,7 @@ Everything lives in `src/`. Two folders are also published to npm:
 
 | Import from          | Source folder   | What it is                          | Install                          |
 | -------------------- | --------------- | ----------------------------------- | -------------------------------- |
-| `@meetdrop/react-ui` | `src/react-ui/` | React components (includes core)    | `npm install @meetdrop/react-ui` |
+| `@meetdrop/react-ui` | `src/ui/`       | React components (includes core)    | `npm install @meetdrop/react-ui` |
 | `@meetdrop/core`     | `src/core/`     | Utility functions, no React needed  | `npm install @meetdrop/core`     |
 
 Inside this app, always import with `@meetdrop/react-ui` / `@meetdrop/core` — they point
