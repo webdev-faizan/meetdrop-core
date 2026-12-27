@@ -1,0 +1,87 @@
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--touch-target);
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.controlOnly {
+  display: inline-flex;
+  min-height: 0;
+}
+
+.withDetails {
+  align-items: flex-start;
+  padding: var(--space-8) 0;
+}
+
+.controlEnd {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.card {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-cell);
+  transition: background-color var(--duration-press) var(--ease-standard);
+}
+
+.card.withDetails {
+  padding: var(--space-12) var(--space-16);
+}
+
+@media (hover: hover) {
+  .card:hover:not(.disabled) {
+    background-color: color-mix(
+      in srgb,
+      var(--glass-cell),
+      var(--brand-default) 12%
+    );
+  }
+}
+
+.disabled {
+  cursor: not-allowed;
+}
+
+.disabled .text {
+  opacity: 0.6;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.withDetails .text {
+  padding-top: 2px;
+}
+
+.label {
+  font: var(--type-body-medium);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.description {
+  color: var(--text-secondary);
+  font: var(--type-caption-regular);
+}
+
+.error {
+  color: var(--error-text);
+  font: var(--type-caption-regular);
+}

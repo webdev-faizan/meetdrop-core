@@ -1,0 +1,120 @@
+.control {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--switch-width);
+  height: var(--switch-height);
+}
+
+.medium {
+  --switch-width: 64px;
+  --switch-height: 28px;
+  --thumb-width: 39px;
+}
+
+.small {
+  --switch-width: 48px;
+  --switch-height: 22px;
+  --thumb-width: 28px;
+}
+
+.input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--glass-fill);
+  cursor: inherit;
+  appearance: none;
+  transition: background-color var(--duration-fade) var(--ease-standard);
+}
+
+.input::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: var(--touch-target);
+  transform: translate(-50%, -50%);
+}
+
+.input:checked {
+  background-color: var(--brand-default);
+}
+
+.input[aria-invalid='true'] {
+  box-shadow: 0 0 0 2px var(--error-default);
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: 0.4;
+}
+
+.loading .input:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: var(--thumb-width);
+  height: calc(var(--switch-height) - 4px);
+  border-radius: var(--radius-full);
+  background-color: var(--text-inverse);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--bg-ink) 20%, transparent);
+  color: var(--on-brand);
+  pointer-events: none;
+  transition: transform var(--duration-fade) var(--ease-standard);
+}
+
+.input:checked ~ .thumb {
+  transform: translateX(calc(var(--switch-width) - var(--thumb-width) - 4px));
+}
+
+.input:disabled ~ .thumb {
+  opacity: 0.6;
+}
+
+.loading .input:disabled ~ .thumb {
+  opacity: 1;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  animation: spin 800ms linear infinite;
+}
+
+.small .spinner {
+  width: 12px;
+  height: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 2400ms;
+  }
+}
