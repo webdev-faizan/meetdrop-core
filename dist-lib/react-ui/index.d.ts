@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, ReactElement, RefObject } from 'react';
+import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, ReactElement, RefObject, AriaAttributes } from 'react';
 export { cn } from '@meetdrop/core';
 
 type GlassVariant = 'light' | 'medium' | 'strong' | 'overlay' | 'cell';
@@ -296,6 +296,34 @@ declare const GlassPopover: ({ label, children, trigger, anchorRef, role, openOn
 declare const MenuItem: ({ children, description, startIcon, endIcon, selected, disabled, destructive, keepOpen, href, target, onSelect, className, }: MenuItemProps) => react.JSX.Element;
 declare const MenuSeparator: () => react.JSX.Element;
 
+type TooltipSide = 'top' | 'bottom' | 'left' | 'right';
+type TooltipAlign = 'start' | 'center' | 'end';
+interface TooltipProps extends AriaAttributes {
+    content: ReactNode;
+    children: ReactElement;
+    side?: TooltipSide;
+    align?: TooltipAlign;
+    arrow?: boolean;
+    offset?: number;
+    maxWidth?: number;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    openDelay?: number;
+    closeDelay?: number;
+    touchDelay?: number;
+    touchCloseDelay?: number;
+    openOnHover?: boolean;
+    openOnFocus?: boolean;
+    openOnTouch?: boolean;
+    hoverable?: boolean;
+    asLabel?: boolean;
+    disabled?: boolean;
+    className?: string;
+}
+
+declare const Tooltip: ({ content, children, side, align, arrow, offset, maxWidth, open: openProp, defaultOpen, onOpenChange, openDelay, closeDelay, touchDelay, touchCloseDelay, openOnHover, openOnFocus, openOnTouch, hoverable, asLabel, disabled, className, ...triggerProps }: TooltipProps) => react.JSX.Element;
+
 /** Live result of a CSS media query, e.g. useMediaQuery('(min-width: 768px)') */
 declare const useMediaQuery: (query: string) => boolean;
 
@@ -321,5 +349,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { Checkbox, Glass, GlassButton, GlassIconButton, GlassInput, GlassPopover, GlassSlider, GlassSwitch, MenuItem, MenuSeparator, RadioButton, RadioGroup, ThemeSwitcher, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
-export type { CheckboxProps, ChoiceProps, ChoiceSize, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSliderProps, GlassSwitchProps, GlassVariant, MenuItemProps, RadioButtonProps, RadioGroupProps, RadioOption, ResolvedTheme, Theme, ThemeSwitcherProps, WallpaperProps, WallpaperVariant };
+export { Checkbox, Glass, GlassButton, GlassIconButton, GlassInput, GlassPopover, GlassSlider, GlassSwitch, MenuItem, MenuSeparator, RadioButton, RadioGroup, ThemeSwitcher, Tooltip, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
+export type { CheckboxProps, ChoiceProps, ChoiceSize, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSliderProps, GlassSwitchProps, GlassVariant, MenuItemProps, RadioButtonProps, RadioGroupProps, RadioOption, ResolvedTheme, Theme, ThemeSwitcherProps, TooltipAlign, TooltipProps, TooltipSide, WallpaperProps, WallpaperVariant };

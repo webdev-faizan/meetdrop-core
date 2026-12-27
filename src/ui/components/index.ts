@@ -6,3 +6,4 @@ export * from './Wallpaper';
 export * from './GlassIconButton';
 export * from './Form';
 export * from './GlassPopover';
+export * from './Tooltip';

@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { GlassButton, ThemeSwitcher, Wallpaper, type WallpaperVariant } from '@meetdrop/react-ui';
+import { TooltipExample } from '@/ui/components/Tooltip/Tooltip.example';
+import { GlassPopoverExample } from '@/ui/components/GlassPopover/GlassPopover.example';
+import { FormExample } from '@/ui/components/Form/Form.example';
 import { GlassExample } from '@/ui/components/Glass/Glass.example';
-import { GlassButtonExample } from '@/ui/components/GlassButton/GlassButton.example';
 import { GlassIconButtonExample } from '@/ui/components/GlassIconButton/GlassIconButton.example';
 import { GlassInputExample } from '@/ui/components/GlassInput/GlassInput.example';
-import { FormExample } from '@/ui/components/Form/Form.example';
-import { GlassPopoverExample } from '@/ui/components/GlassPopover/GlassPopover.example';
+import { GlassButtonExample } from '@/ui/components/GlassButton/GlassButton.example';
 
 const wallpapers: WallpaperVariant[] = ['default', 'soft'];
 
@@ -39,12 +40,14 @@ export const UiPreview = () => {
         <ThemeSwitcher />
       </header>
 
+      {/* Newest first — add each new component's example at the TOP of this list */}
+      <TooltipExample />
+      <GlassPopoverExample />
+      <FormExample />
       <GlassExample />
-      <GlassButtonExample />
       <GlassIconButtonExample />
       <GlassInputExample />
-      <FormExample />
-      <GlassPopoverExample />
+      <GlassButtonExample />
     </Wallpaper>
   );
 };

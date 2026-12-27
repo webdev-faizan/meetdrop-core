@@ -1,0 +1,93 @@
+.tooltip {
+  position: fixed;
+  inset: auto;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: max-content;
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--tooltip-fill);
+  box-shadow: var(--tooltip-shadow);
+  color: var(--tooltip-text);
+  font: var(--type-caption-semibold);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  animation: show var(--duration-press) var(--ease-standard);
+}
+
+.hoverable {
+  pointer-events: auto;
+}
+
+.tooltip[data-side='top'] {
+  transform-origin: var(--arrow-position) 100%;
+}
+
+.tooltip[data-side='bottom'] {
+  transform-origin: var(--arrow-position) 0;
+}
+
+.tooltip[data-side='left'] {
+  transform-origin: 100% var(--arrow-position);
+}
+
+.tooltip[data-side='right'] {
+  transform-origin: 0 var(--arrow-position);
+}
+
+.arrow {
+  position: absolute;
+  width: 14px;
+  height: 7px;
+  background-color: var(--tooltip-fill);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+
+.tooltip[data-side='top'] .arrow {
+  top: 100%;
+  left: var(--arrow-position);
+  transform: translate(-50%, -1px);
+}
+
+.tooltip[data-side='bottom'] .arrow {
+  bottom: 100%;
+  left: var(--arrow-position);
+  transform: translate(-50%, 1px) rotate(180deg);
+}
+
+.tooltip[data-side='left'] .arrow {
+  top: var(--arrow-position);
+  left: 100%;
+  transform: translate(-4px, -50%) rotate(-90deg);
+}
+
+.tooltip[data-side='right'] .arrow {
+  top: var(--arrow-position);
+  right: 100%;
+  transform: translate(4px, -50%) rotate(90deg);
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    animation-name: fade;
+  }
+}
