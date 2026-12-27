@@ -109,6 +109,24 @@ export const PicturePickerExample = () => (
       </div>
     </Section>
 
+    <Section title="Avatar — presence & soft">
+      <div style={row}>
+        <Label>online</Label>
+        <Avatar name="Ali Raza" picture="headset" size={48} presence="online" />
+        <Avatar name="Mia Chen" size={48} presence="online" />
+        <Label>offline</Label>
+        <Avatar name="Sara Khan" picture="hijab" size={48} presence="offline" />
+        <Avatar name="Tom Reed" size={48} presence="offline" />
+      </div>
+      <div style={row}>
+        <Label>soft</Label>
+        {sizes.map(size => (
+          <Avatar key={size} name="Faizan Ali" picture="soft" size={size} />
+        ))}
+        <Avatar name="Guest" picture="soft" size={48} presence="online" />
+      </div>
+    </Section>
+
     <Section title="Avatar — participants list">
       <div style={row}>
         {participants.map(person => (

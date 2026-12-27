@@ -1,0 +1,412 @@
+@property --progress {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.holding {
+  composes: overlay from '../Glass/Glass.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 300px;
+  max-width: 100%;
+  min-height: 76px;
+  padding: 15px var(--space-16);
+  border-radius: var(--radius-xl);
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-md);
+  background-color: var(--glass-edge);
+  color: var(--brand-text);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  text-align: start;
+}
+
+.name {
+  overflow: hidden;
+  font: var(--type-body-semibold);
+  letter-spacing: var(--type-body-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size {
+  color: var(--text-secondary);
+  font: var(--type-caption-regular);
+}
+
+.flying,
+.done {
+  display: inline-grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: var(--radius-full);
+}
+
+.flying {
+  background-color: var(--bg-surface);
+  color: var(--brand-text);
+}
+
+.done {
+  background-color: var(--brand-default);
+  color: var(--on-brand);
+}
+
+.done svg {
+  width: 40px;
+  height: 40px;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-lg);
+  outline: 0;
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: grab;
+  transition: background-color var(--duration-press) var(--ease-standard);
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.source:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--focus-ring);
+}
+
+.source:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.source:active:not(:disabled) {
+  background-color: var(--glass-pressed);
+  cursor: grabbing;
+}
+
+.area {
+  position: relative;
+  min-width: 0;
+}
+
+.layer {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.held {
+  position: absolute;
+  top: 0;
+  left: 0;
+  rotate: 4deg;
+}
+
+.target {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius-2xl);
+}
+
+.content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  transition: opacity var(--duration-fade) var(--ease-standard);
+}
+
+.dimmed .content {
+  opacity: 0.5;
+}
+
+.target::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--brand-default);
+  border-radius: inherit;
+  box-shadow: 0 0 44px color-mix(in srgb, var(--brand-default), transparent 25%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-press) var(--ease-standard);
+}
+
+.marked::after {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.landed,
+.done {
+  position: absolute;
+  top: calc(50% - 46px);
+  left: calc(50% - 46px);
+  animation: land 260ms var(--ease-sheet);
+}
+
+.aim,
+.status {
+  position: absolute;
+  top: min(calc(50% + 76px), calc(100% - 60px));
+  left: 50%;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 16px);
+  height: 52px;
+  border-radius: var(--radius-full);
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.aim {
+  gap: var(--space-12);
+  padding: 0 var(--space-24);
+  background-color: var(--brand-default);
+  color: var(--on-brand);
+  font: var(--type-body-semibold);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.status {
+  composes: overlay from '../Glass/Glass.module.css';
+  gap: var(--space-12);
+  padding: 0 3px 0 20px;
+  font: var(--type-body-semibold);
+  letter-spacing: var(--type-body-tracking);
+  pointer-events: auto;
+}
+
+.status:not(:has(button)) {
+  padding-right: 20px;
+}
+
+.statusText:has(.hidden) {
+  position: absolute;
+}
+
+.percent {
+  display: inline-flex;
+  gap: var(--space-8);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  color: var(--text-secondary);
+  font: var(--type-body-regular);
+}
+
+.short {
+  display: none;
+}
+
+.ring {
+  position: absolute;
+  z-index: 1;
+  inset: -6px;
+  padding: 6px;
+  border-radius: calc(var(--radius-2xl) + 6px);
+  background: conic-gradient(
+    var(--brand-default) calc(var(--progress) * 1%),
+    color-mix(in srgb, var(--brand-default), transparent 75%) 0
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  transition: --progress 300ms linear;
+}
+
+.hint {
+  composes: overlay from '../Glass/Glass.module.css';
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  min-height: 52px;
+  padding: var(--space-8) var(--space-24);
+  border-radius: 26px;
+  font: var(--type-body-semibold);
+  letter-spacing: var(--type-body-tracking);
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+.hint svg {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.hintActive {
+  pointer-events: auto;
+}
+
+.hintAimed {
+  border-color: transparent;
+  background: var(--brand-default);
+  color: var(--on-brand);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@container (max-width: 340px) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .aim {
+    gap: var(--space-8);
+    height: 44px;
+    padding: 0 18px;
+    font: var(--type-caption-semibold);
+  }
+
+  .aim svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@container (max-width: 340px) {
+  .done {
+    top: calc(50% - 36px);
+    left: calc(50% - 36px);
+    width: 72px;
+    height: 72px;
+  }
+
+  .done svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .status:not(:has(button)) {
+    top: min(calc(50% + 56px), calc(100% - 48px));
+    height: 40px;
+    padding: 0 17px;
+    font: var(--type-caption-semibold);
+  }
+}
+
+@container (max-height: 260px) {
+  .landed,
+  .done {
+    scale: 0.7;
+    translate: 0 -24px;
+  }
+
+  .aim,
+  .status {
+    top: calc(50% + 20px);
+  }
+}
+
+@media (hover: hover) {
+  .source:hover:not(:disabled) {
+    background-color: var(--glass-hover);
+  }
+}
+
+@media (max-width: 767px) {
+  .held {
+    gap: 9px;
+    width: 210px;
+    min-height: 64px;
+    padding: 11px 12px;
+    border-radius: 22px;
+    rotate: 5deg;
+  }
+
+  .held .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .held .name {
+    font: var(--type-caption-semibold);
+  }
+
+  .held .size {
+    font: var(--type-small);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landed,
+  .done {
+    animation: none;
+  }
+
+  .ring {
+    transition: none;
+  }
+}

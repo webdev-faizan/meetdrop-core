@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, ReactElement, RefObject, AriaAttributes, MouseEventHandler, SVGProps } from 'react';
+import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, ReactElement, RefObject, AriaAttributes, MouseEventHandler, SVGProps, CSSProperties } from 'react';
 export { cn } from '@meetdrop/core';
 
 type GlassVariant = 'light' | 'medium' | 'strong' | 'overlay' | 'cell';
@@ -660,15 +660,17 @@ declare const INITIALS: {
 };
 type AvatarPicture = keyof typeof DRAWN | keyof typeof INITIALS;
 
+type Presence = 'online' | 'offline';
 interface AvatarProps {
     name: string;
-    picture?: AvatarPicture;
+    picture?: AvatarPicture | 'soft';
     src?: string;
     size?: number;
+    presence?: Presence;
     decorative?: boolean;
     className?: string;
 }
-declare const Avatar: ({ name, picture, src, size, decorative, className, }: AvatarProps) => react.JSX.Element;
+declare const Avatar: ({ name, picture, src, size, presence, decorative, className, }: AvatarProps) => react.JSX.Element;
 
 interface PicturePickerProps {
     name: string;
@@ -814,6 +816,113 @@ interface SkeletonListProps {
 }
 declare const SkeletonList: ({ rows, label, showAvatar, className, }: SkeletonListProps) => react.JSX.Element;
 
+interface PersonRowProps extends Pick<AvatarProps, 'picture' | 'src'>, Pick<ListRowProps, 'avatar' | 'description' | 'end' | 'href' | 'onClick' | 'selected' | 'disabled' | 'className'> {
+    name: string;
+}
+
+interface CallRowProps extends Omit<PersonRowProps, 'end'> {
+    type: 'audio' | 'video';
+    time: string;
+    duration?: number;
+    missed?: boolean;
+}
+declare const CallRow: ({ name, type, time, duration, missed, picture, src, avatar, description, className, ...row }: CallRowProps) => react.JSX.Element;
+
+interface ContactRowProps extends PersonRowProps {
+    presence?: Presence;
+}
+declare const ContactRow: ({ name, picture, src, presence, avatar, description, className, ...row }: ContactRowProps) => react.JSX.Element;
+
+interface GroupAvatarProps {
+    name: string;
+    members?: string[];
+    src?: string;
+    size?: number;
+    decorative?: boolean;
+    className?: string;
+}
+declare const GroupAvatar: ({ name, members, src, size, decorative, className, }: GroupAvatarProps) => react.JSX.Element;
+
+interface GroupRowProps extends Omit<PersonRowProps, 'picture'> {
+    count: number;
+}
+declare const GroupRow: ({ name, count, src, avatar, description, className, ...row }: GroupRowProps) => react.JSX.Element;
+
+interface MemberRowProps extends PersonRowProps {
+    presence?: Presence;
+    host?: boolean;
+    you?: boolean;
+}
+declare const MemberRow: ({ name, picture, src, presence, host, you, avatar, description, className, ...row }: MemberRowProps) => react.JSX.Element;
+
+interface PersonShortcutProps extends Pick<AvatarProps, 'picture' | 'src' | 'presence'> {
+    name: string;
+    label?: string;
+    href?: string;
+    onClick?: MouseEventHandler<HTMLElement>;
+    className?: string;
+}
+declare const PersonShortcut: ({ name, picture, src, presence, label, href, onClick, className, }: PersonShortcutProps) => react.JSX.Element;
+
+interface PickRowProps extends Omit<PersonRowProps, 'end' | 'href' | 'onClick' | 'selected'> {
+    checked: boolean;
+    onCheckedChange: (checked: boolean) => void;
+    presence?: Presence;
+}
+declare const PickRow: ({ name, checked, onCheckedChange, picture, src, presence, avatar, description, disabled, className, }: PickRowProps) => react.JSX.Element;
+
+interface ThrowFileAreaProps {
+    children: ReactNode;
+    onThrow: (files: File[], personId: string) => void;
+    onThrowToAll?: (files: File[]) => void;
+    onReject?: (files: RejectedFile[]) => void;
+    onHoldChange?: (isHolding: boolean) => void;
+    accept?: string;
+    maxSize?: number;
+    multiple?: boolean;
+    className?: string;
+    style?: CSSProperties;
+}
+declare const ThrowFileArea: ({ children, onThrow, onThrowToAll, onReject, onHoldChange, accept, maxSize, multiple, className, style, }: ThrowFileAreaProps) => react.JSX.Element;
+
+interface ThrowTransfer {
+    status: 'waiting' | 'sending' | 'delivered';
+    value?: number;
+    detail?: string;
+    type?: string;
+}
+interface ThrowTargetProps {
+    id: string;
+    name: string;
+    children: ReactNode;
+    transfer?: ThrowTransfer;
+    onCancel?: () => void;
+    disabled?: boolean;
+    className?: string;
+    style?: CSSProperties;
+}
+declare const ThrowTarget: ({ id, name, children, transfer, onCancel, disabled, className, style, }: ThrowTargetProps) => react.JSX.Element;
+
+interface ThrowableFileProps {
+    file: File;
+    children?: ReactNode;
+    disabled?: boolean;
+    onClick?: () => void;
+    className?: string;
+}
+declare const ThrowableFile: ({ file, children, disabled, onClick, className, }: ThrowableFileProps) => react.JSX.Element;
+
+interface ThrownFileProps {
+    name: string;
+    size?: number;
+    type?: string;
+    state?: 'holding' | 'flying';
+    className?: string;
+}
+declare const ThrownFile: react.ForwardRefExoticComponent<ThrownFileProps & react.RefAttributes<HTMLDivElement>>;
+
+declare const formatFileSize: (bytes: number) => string;
+
 interface NavigationItem {
     value: string;
     label: string;
@@ -878,5 +987,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { AppShell, Avatar, Checkbox, CodeInput, ConfirmProvider, DialogIcon, DropArea, EmptyState, Glass, GlassAlert, GlassBadge, GlassButton, GlassCalendar, GlassDatePicker, GlassDialog, GlassIconButton, GlassInput, GlassNote, GlassPopover, GlassSidebar, GlassSlider, GlassSwitch, GlassTabBar, GlassToast, GroupedList, ListRow, Logo, MenuItem, MenuSeparator, MessageBox, PicturePicker, ProgressBar, QrCode, RadioButton, RadioGroup, SegmentedControl, SelectMark, Skeleton, SkeletonList, TabBarTablet, ThemeSwitcher, Toaster, Tooltip, Wallpaper, addDays, addMonths, getStoredTheme, getToday, initTheme, resolveTheme, setTheme, toDate, toDateKey, toast, useConfirm, useFocusTrap, useMediaQuery, useTheme };
-export type { AppShellProps, AvatarPicture, AvatarProps, CalendarTexts, CheckboxProps, ChoiceProps, ChoiceSize, CodeInputProps, ConfirmOptions, DateRange, DropAreaProps, EmptyStateProps, FileRejectReason, GlassAlertProps, GlassBadgeProps, GlassBadgeTone, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassCalendarProps, GlassDatePickerProps, GlassDialogProps, GlassDialogReason, GlassDialogSize, GlassDialogStatus, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassNoteProps, GlassNoteTone, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSidebarProps, GlassSliderProps, GlassSwitchProps, GlassTabBarProps, GlassToastProps, GlassVariant, GroupedListProps, ListRowProps, LogoProps, MenuItemProps, MessageBoxProps, NavigationItem, NavigationProps, PicturePickerProps, ProgressBarProps, QrCodeProps, RadioButtonProps, RadioGroupProps, RadioOption, RejectedFile, ResolvedTheme, SegmentedControlProps, SegmentedOption, SelectMarkProps, SkeletonListProps, SkeletonProps, TabBarTabletProps, Theme, ThemeSwitcherProps, ToastAction, ToastOptions, ToastPosition, ToastTone, ToasterProps, TooltipAlign, TooltipProps, TooltipSide, WallpaperProps, WallpaperVariant };
+export { AppShell, Avatar, CallRow, Checkbox, CodeInput, ConfirmProvider, ContactRow, DialogIcon, DropArea, EmptyState, Glass, GlassAlert, GlassBadge, GlassButton, GlassCalendar, GlassDatePicker, GlassDialog, GlassIconButton, GlassInput, GlassNote, GlassPopover, GlassSidebar, GlassSlider, GlassSwitch, GlassTabBar, GlassToast, GroupAvatar, GroupRow, GroupedList, ListRow, Logo, MemberRow, MenuItem, MenuSeparator, MessageBox, PersonShortcut, PickRow, PicturePicker, ProgressBar, QrCode, RadioButton, RadioGroup, SegmentedControl, SelectMark, Skeleton, SkeletonList, TabBarTablet, ThemeSwitcher, ThrowFileArea, ThrowTarget, ThrowableFile, ThrownFile, Toaster, Tooltip, Wallpaper, addDays, addMonths, formatFileSize, getStoredTheme, getToday, initTheme, resolveTheme, setTheme, toDate, toDateKey, toast, useConfirm, useFocusTrap, useMediaQuery, useTheme };
+export type { AppShellProps, AvatarPicture, AvatarProps, CalendarTexts, CallRowProps, CheckboxProps, ChoiceProps, ChoiceSize, CodeInputProps, ConfirmOptions, ContactRowProps, DateRange, DropAreaProps, EmptyStateProps, FileRejectReason, GlassAlertProps, GlassBadgeProps, GlassBadgeTone, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassCalendarProps, GlassDatePickerProps, GlassDialogProps, GlassDialogReason, GlassDialogSize, GlassDialogStatus, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassNoteProps, GlassNoteTone, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSidebarProps, GlassSliderProps, GlassSwitchProps, GlassTabBarProps, GlassToastProps, GlassVariant, GroupAvatarProps, GroupRowProps, GroupedListProps, ListRowProps, LogoProps, MemberRowProps, MenuItemProps, MessageBoxProps, NavigationItem, NavigationProps, PersonShortcutProps, PickRowProps, PicturePickerProps, Presence, ProgressBarProps, QrCodeProps, RadioButtonProps, RadioGroupProps, RadioOption, RejectedFile, ResolvedTheme, SegmentedControlProps, SegmentedOption, SelectMarkProps, SkeletonListProps, SkeletonProps, TabBarTabletProps, Theme, ThemeSwitcherProps, ThrowFileAreaProps, ThrowTargetProps, ThrowTransfer, ThrowableFileProps, ThrownFileProps, ToastAction, ToastOptions, ToastPosition, ToastTone, ToasterProps, TooltipAlign, TooltipProps, TooltipSide, WallpaperProps, WallpaperVariant };

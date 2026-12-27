@@ -24,3 +24,5 @@ export * from './Logo';
 export * from './ProgressBar';
 export * from './QrCode';
 export * from './Skeleton';
+export * from './People';
+export * from './ThrownFile';
