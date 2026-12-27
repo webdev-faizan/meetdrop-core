@@ -1,0 +1,49 @@
+.switcher {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-full);
+  background: var(--glass-control);
+  box-shadow: var(--glass-shadow-control);
+  backdrop-filter: var(--glass-blur-medium);
+  -webkit-backdrop-filter: var(--glass-blur-medium);
+}
+
+.option {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-press) var(--ease-standard),
+    color var(--duration-press) var(--ease-standard),
+    transform var(--duration-press) var(--ease-standard);
+}
+
+.option:hover {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+}
+
+.option:active {
+  transform: scale(0.94);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.selected,
+.selected:hover {
+  background: var(--brand-gradient);
+  box-shadow: var(--brand-shadow);
+  color: var(--on-brand);
+}

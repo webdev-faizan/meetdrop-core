@@ -1,3 +1,5 @@
+import { ThemeSwitcher } from '@meetdrop/react-ui';
+
 export const Home = () => (
   <main
     style={{
@@ -8,6 +10,7 @@ export const Home = () => (
       background: 'var(--brand-gradient)',
     }}
   >
+    <ThemeSwitcher style={{ position: 'fixed', top: 'var(--space-16)', right: 'var(--space-16)' }} />
     <div
       style={{
         display: 'grid',

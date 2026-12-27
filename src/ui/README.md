@@ -55,6 +55,15 @@ const { theme, resolvedTheme, setTheme } = useTheme(); // inside components
 
 All native `<button>` attributes are also supported.
 
+### ThemeSwitcher
+
+Glass segmented control for light / dark / device theme. Saves the choice automatically.
+
+```tsx
+<ThemeSwitcher />                  // light, dark, system
+<ThemeSwitcher showSystem={false} /> // light, dark only
+```
+
 ## Hooks
 
 | Hook                         | Description                                      |

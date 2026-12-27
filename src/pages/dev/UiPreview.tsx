@@ -1,13 +1,10 @@
-import { GlassButton, useTheme, type Theme } from '@meetdrop/react-ui';
+import { GlassButton, ThemeSwitcher } from '@meetdrop/react-ui';
 
 const variants = ['primary', 'glass', 'ghost', 'danger'] as const;
 const sizes = ['sm', 'md', 'lg'] as const;
-const themes: Theme[] = ['light', 'dark', 'system'];
 
 /** Dev-only page (/dev/ui) for previewing every UI component and state. */
 export const UiPreview = () => {
-  const { theme, setTheme } = useTheme();
-
   return (
     <main
       style={{
@@ -22,11 +19,7 @@ export const UiPreview = () => {
     >
       <header style={{ display: 'flex', alignItems: 'center', gap: 'var(--md-space-3)' }}>
         <h1 style={{ margin: 0, fontSize: 'var(--md-text-xl)', flex: 1 }}>UI preview</h1>
-        {themes.map(t => (
-          <GlassButton key={t} size="sm" variant={theme === t ? 'primary' : 'glass'} onClick={() => setTheme(t)}>
-            {t}
-          </GlassButton>
-        ))}
+        <ThemeSwitcher />
       </header>
 
       <section style={{ display: 'grid', gap: 'var(--md-space-4)' }}>
