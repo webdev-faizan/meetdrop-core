@@ -1,5 +1,15 @@
 import { useState } from 'react';
 import { GlassButton, ThemeSwitcher, Wallpaper, type WallpaperVariant } from '@meetdrop/react-ui';
+import { GlassToastExample } from '@/ui/components/GlassToast/GlassToast.example';
+import { GlassDialogExample } from '@/ui/components/GlassDialog/GlassDialog.example';
+import { GlassCalendarExample } from '@/ui/components/GlassCalendar/GlassCalendar.example';
+import { MessageBoxExample } from '@/ui/components/MessageBox/MessageBox.example';
+import { PicturePickerExample } from '@/ui/components/PicturePicker/PicturePicker.example';
+import { CodeInputExample } from '@/ui/components/CodeInput/CodeInput.example';
+import { SegmentedControlExample } from '@/ui/components/SegmentedControl/SegmentedControl.example';
+import { SelectMarkExample } from '@/ui/components/SelectMark/SelectMark.example';
+import { GlassBadgeExample } from '@/ui/components/GlassBadge/GlassBadge.example';
+import { GlassNoteExample } from '@/ui/components/GlassNote/GlassNote.example';
 import { TooltipExample } from '@/ui/components/Tooltip/Tooltip.example';
 import { GlassPopoverExample } from '@/ui/components/GlassPopover/GlassPopover.example';
 import { FormExample } from '@/ui/components/Form/Form.example';
@@ -41,6 +51,16 @@ export const UiPreview = () => {
       </header>
 
       {/* Newest first — add each new component's example at the TOP of this list */}
+      <GlassToastExample />
+      <GlassDialogExample />
+      <GlassCalendarExample />
+      <MessageBoxExample />
+      <PicturePickerExample />
+      <CodeInputExample />
+      <SegmentedControlExample />
+      <SelectMarkExample />
+      <GlassBadgeExample />
+      <GlassNoteExample />
       <TooltipExample />
       <GlassPopoverExample />
       <FormExample />

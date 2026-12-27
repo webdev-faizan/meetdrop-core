@@ -1,0 +1,129 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  min-width: 0;
+}
+
+.label {
+  padding: 0 var(--space-16);
+  color: var(--text-primary);
+  font: var(--type-caption-semibold);
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--segment-count), minmax(0, 1fr));
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--glass-fill);
+}
+
+.medium {
+  --segment-height: 40px;
+}
+
+.small {
+  --segment-height: 36px;
+}
+
+.thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--segment-count));
+  border-radius: var(--radius-full);
+  background-color: var(--text-inverse);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--bg-ink) 16%, transparent);
+  transform: translateX(calc(100% * var(--segment-index)));
+  transition: transform var(--duration-fade) var(--ease-sheet);
+}
+
+.segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: 0;
+  min-height: var(--segment-height);
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font: var(--type-body-medium);
+  letter-spacing: var(--type-body-tracking);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--duration-fade) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.small .segment {
+  font: var(--type-caption-semibold);
+}
+
+.segment svg {
+  flex-shrink: 0;
+}
+
+.selected {
+  color: var(--on-brand);
+  font-weight: var(--weight-semibold);
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: inherit;
+  cursor: inherit;
+  appearance: none;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .segment:hover:not(.selected, .segmentDisabled) {
+    background-color: var(--glass-selected);
+  }
+}
+
+.disabled,
+.segmentDisabled {
+  opacity: 0.5;
+}
+
+.disabled .segment,
+.segmentDisabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .segment {
+    padding: 0 2px;
+  }
+
+  .medium .segment {
+    font-size: 0.9375rem;
+  }
+}

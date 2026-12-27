@@ -324,6 +324,394 @@ interface TooltipProps extends AriaAttributes {
 
 declare const Tooltip: ({ content, children, side, align, arrow, offset, maxWidth, open: openProp, defaultOpen, onOpenChange, openDelay, closeDelay, touchDelay, touchCloseDelay, openOnHover, openOnFocus, openOnTouch, hoverable, asLabel, disabled, className, ...triggerProps }: TooltipProps) => react.JSX.Element;
 
+interface CodeInputProps {
+    id?: string;
+    name?: string;
+    label?: ReactNode;
+    helperText?: ReactNode;
+    error?: ReactNode;
+    length?: number;
+    type?: 'letters' | 'numbers';
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string) => void;
+    onComplete?: (value: string) => void;
+    autoFocus?: boolean;
+    disabled?: boolean;
+    required?: boolean;
+    className?: string;
+    'aria-label'?: string;
+}
+declare const CodeInput: react.ForwardRefExoticComponent<CodeInputProps & react.RefAttributes<HTMLInputElement>>;
+
+type GlassBadgeTone = 'neutral' | 'success' | 'warning' | 'error' | 'info';
+interface GlassBadgeProps extends HTMLAttributes<HTMLSpanElement> {
+    tone?: GlassBadgeTone;
+    size?: 'medium' | 'small';
+    startIcon?: ReactNode;
+    dot?: boolean;
+}
+declare const GlassBadge: react.ForwardRefExoticComponent<GlassBadgeProps & react.RefAttributes<HTMLSpanElement>>;
+
+interface DateRange {
+    from: string;
+    to: string;
+}
+interface CalendarTexts {
+    previousMonth: string;
+    nextMonth: string;
+    previousYear: string;
+    nextYear: string;
+    chooseMonth: string;
+    chooseDate: string;
+    pickStart: string;
+    pickEnd: string;
+    days: (count: number) => string;
+    clear: string;
+    done: string;
+}
+interface CalendarBaseProps {
+    min?: string;
+    max?: string;
+    disableFuture?: boolean;
+    disablePast?: boolean;
+    isDateDisabled?: (date: string) => boolean;
+    locale?: string;
+    weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+    texts?: Partial<CalendarTexts>;
+}
+interface SingleValueProps {
+    mode?: 'single';
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string) => void;
+    presets?: {
+        label: string;
+        value: string;
+    }[];
+}
+interface RangeValueProps {
+    mode: 'range';
+    value?: DateRange;
+    defaultValue?: DateRange;
+    onValueChange?: (value: DateRange) => void;
+    presets?: {
+        label: string;
+        value: DateRange;
+    }[];
+}
+interface CalendarOwnProps extends CalendarBaseProps {
+    autoFocus?: boolean;
+    className?: string;
+    'aria-label'?: string;
+}
+type GlassCalendarProps = CalendarOwnProps & (SingleValueProps | RangeValueProps);
+interface DatePickerOwnProps extends CalendarBaseProps, GlassInputBaseProps {
+    formatDate?: (date: Date) => string;
+    onOpenChange?: (open: boolean) => void;
+}
+type GlassDatePickerProps = DatePickerOwnProps & (SingleValueProps | RangeValueProps);
+
+declare const GlassCalendar: ({ mode, value: valueProp, defaultValue, onValueChange, presets, min, max, disableFuture, disablePast, isDateDisabled, locale, weekStartsOn, texts: textsProp, autoFocus, className, "aria-label": ariaLabel, }: GlassCalendarProps) => react.JSX.Element;
+
+declare const GlassDatePicker: react.ForwardRefExoticComponent<GlassDatePickerProps & react.RefAttributes<HTMLButtonElement>>;
+
+declare const toDateKey: (date: Date) => string;
+declare const toDate: (key: string) => Date;
+declare const getToday: () => string;
+declare const addDays: (key: string, amount: number) => string;
+declare const addMonths: (key: string, amount: number) => string;
+
+type GlassDialogReason = 'close' | 'escape' | 'outside' | 'cancel' | 'confirm';
+type GlassDialogSize = 'small' | 'medium' | 'large';
+type GlassDialogStatus = 'default' | 'success' | 'warning' | 'error' | 'loading';
+interface GlassDialogProps {
+    open: boolean;
+    onOpenChange: (open: boolean, reason: GlassDialogReason) => void;
+    title: string;
+    icon?: ReactNode;
+    heading?: ReactNode;
+    description?: ReactNode;
+    children?: ReactNode;
+    footer?: ReactNode;
+    size?: GlassDialogSize;
+    position?: 'sheet' | 'center';
+    showHeader?: boolean;
+    showClose?: boolean;
+    closeLabel?: string;
+    closeOnOutside?: boolean;
+    closeOnEscape?: boolean;
+    busy?: boolean;
+    initialFocusRef?: RefObject<HTMLElement | null>;
+    role?: 'dialog' | 'alertdialog';
+    className?: string;
+}
+interface GlassAlertProps {
+    open: boolean;
+    onOpenChange: (open: boolean, reason: GlassDialogReason) => void;
+    title: string;
+    description?: ReactNode;
+    children?: ReactNode;
+    status?: GlassDialogStatus;
+    icon?: ReactNode;
+    confirmText?: ReactNode;
+    confirmIcon?: ReactNode;
+    cancelText?: ReactNode;
+    hideCancel?: boolean;
+    destructive?: boolean;
+    loading?: boolean;
+    confirmDisabled?: boolean;
+    closeOnOutside?: boolean;
+    closeOnEscape?: boolean;
+    onConfirm?: () => unknown;
+    onCancel?: () => void;
+    className?: string;
+}
+interface ConfirmOptions extends Omit<GlassAlertProps, 'open' | 'onOpenChange' | 'loading' | 'onCancel' | 'status'> {
+    status?: Exclude<GlassDialogStatus, 'loading'>;
+}
+
+type Confirm = (options: ConfirmOptions) => Promise<boolean>;
+interface ConfirmProviderProps {
+    children: ReactNode;
+    defaultOptions?: Partial<ConfirmOptions>;
+}
+declare const ConfirmProvider: ({ children, defaultOptions, }: ConfirmProviderProps) => react.JSX.Element;
+declare const useConfirm: () => Confirm;
+
+interface DialogIconProps {
+    status?: GlassDialogStatus | 'brand';
+    children?: ReactNode;
+}
+declare const DialogIcon: ({ status, children }: DialogIconProps) => react.JSX.Element;
+
+declare const GlassAlert: ({ open, onOpenChange, title, description, children, status, icon, confirmText, confirmIcon, cancelText, hideCancel, destructive, loading, confirmDisabled, closeOnOutside, closeOnEscape, onConfirm, onCancel, className, }: GlassAlertProps) => react.JSX.Element;
+
+declare const GlassDialog: ({ open, onOpenChange, title, icon, heading, description, children, footer, size, position, showHeader, showClose, closeLabel, closeOnOutside, closeOnEscape, busy, initialFocusRef, role, className, }: GlassDialogProps) => react.JSX.Element | null;
+
+type GlassNoteTone = 'warning' | 'error' | 'success' | 'info';
+interface GlassNoteProps extends HTMLAttributes<HTMLDivElement> {
+    tone?: GlassNoteTone;
+    heading?: ReactNode;
+    icon?: ReactNode;
+    action?: ReactNode;
+}
+declare const GlassNote: ({ tone, heading, icon, action, className, children, ...rest }: GlassNoteProps) => react.JSX.Element;
+
+type ToastTone = 'success' | 'error' | 'warning' | 'info' | 'loading';
+interface ToastAction {
+    label: string;
+    onAction: () => unknown;
+    keepOpen?: boolean;
+}
+interface GlassToastProps {
+    tone?: ToastTone;
+    title: ReactNode;
+    message?: ReactNode;
+    icon?: ReactNode;
+    action?: ToastAction;
+    progress?: number;
+    closable?: boolean;
+    closeLabel?: string;
+    onClose?: () => void;
+    className?: string;
+}
+interface ToastOptions extends Pick<GlassToastProps, 'message' | 'icon' | 'action' | 'progress' | 'closable' | 'closeLabel'> {
+    id?: string;
+    duration?: number;
+    onClose?: () => void;
+}
+type ToastPosition = 'top' | 'top-left' | 'top-right' | 'bottom' | 'bottom-left' | 'bottom-right';
+
+declare const GlassToast: ({ tone, title, message, icon, action, progress, closable, closeLabel, onClose, className, }: GlassToastProps) => react.JSX.Element;
+
+interface ToasterProps {
+    position?: ToastPosition;
+    limit?: number;
+    offset?: number;
+    label?: string;
+}
+declare const Toaster: ({ position, limit, offset, label, }: ToasterProps) => react.JSX.Element | null;
+
+type ToastContent = ReactNode | (ToastOptions & {
+    title: ReactNode;
+});
+interface PromiseContent<T> {
+    loading: ToastContent;
+    success: ToastContent | ((result: T) => ToastContent);
+    error: ToastContent | ((error: unknown) => ToastContent);
+}
+declare const toast: {
+    success: (title: ReactNode, options?: ToastOptions) => string;
+    error: (title: ReactNode, options?: ToastOptions) => string;
+    warning: (title: ReactNode, options?: ToastOptions) => string;
+    info: (title: ReactNode, options?: ToastOptions) => string;
+    loading: (title: ReactNode, options?: ToastOptions) => string;
+    promise: <T>(work: Promise<T>, content: PromiseContent<T>) => Promise<T>;
+    update: (id: string, changes: Partial<ToastOptions> & {
+        title?: ReactNode;
+        tone?: ToastTone;
+    }) => void;
+    dismiss: (id?: string) => void;
+};
+
+interface MessageBoxProps {
+    onSend: (message: string) => void;
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string) => void;
+    label?: string;
+    placeholder?: string;
+    startActions?: ReactNode;
+    actions?: ReactNode;
+    sendLabel?: string;
+    sendOnEnter?: boolean;
+    canSendEmpty?: boolean;
+    sending?: boolean;
+    disabled?: boolean;
+    maxLength?: number;
+    maxRows?: number;
+    autoFocus?: boolean;
+    className?: string;
+}
+declare const MessageBox: react.ForwardRefExoticComponent<MessageBoxProps & react.RefAttributes<HTMLTextAreaElement>>;
+
+declare const DRAWN: {
+    beard: {
+        label: string;
+        image: string;
+    };
+    hijab: {
+        label: string;
+        image: string;
+    };
+    glasses: {
+        label: string;
+        image: string;
+    };
+    'long-hair': {
+        label: string;
+        image: string;
+    };
+    'wool-cap': {
+        label: string;
+        image: string;
+    };
+    curly: {
+        label: string;
+        image: string;
+    };
+    headset: {
+        label: string;
+        image: string;
+    };
+    bun: {
+        label: string;
+        image: string;
+    };
+    silver: {
+        label: string;
+        image: string;
+    };
+    hoodie: {
+        label: string;
+        image: string;
+    };
+    cat: {
+        label: string;
+        image: string;
+    };
+    robot: {
+        label: string;
+        image: string;
+    };
+};
+declare const INITIALS: {
+    'initials-green': {
+        label: string;
+        background: string;
+        color: string;
+    };
+    'initials-forest': {
+        label: string;
+        background: string;
+        color: string;
+    };
+    'initials-ink': {
+        label: string;
+        background: string;
+        color: string;
+    };
+    'initials-mint': {
+        label: string;
+        background: string;
+        color: string;
+    };
+    'initials-gold': {
+        label: string;
+        background: string;
+        color: string;
+    };
+    'initials-grey': {
+        label: string;
+        background: string;
+        color: string;
+    };
+};
+type AvatarPicture = keyof typeof DRAWN | keyof typeof INITIALS;
+
+interface AvatarProps {
+    name: string;
+    picture?: AvatarPicture;
+    src?: string;
+    size?: number;
+    decorative?: boolean;
+    className?: string;
+}
+declare const Avatar: ({ name, picture, src, size, decorative, className, }: AvatarProps) => react.JSX.Element;
+
+interface PicturePickerProps {
+    name: string;
+    label?: ReactNode;
+    pictures?: AvatarPicture[];
+    value?: AvatarPicture;
+    defaultValue?: AvatarPicture;
+    onValueChange?: (picture: AvatarPicture) => void;
+    size?: number;
+    disabled?: boolean;
+    className?: string;
+    'aria-label'?: string;
+}
+declare const PicturePicker: ({ name, label, pictures, value: valueProp, defaultValue, onValueChange, size, disabled, className, "aria-label": ariaLabel, }: PicturePickerProps) => react.JSX.Element;
+
+interface SegmentedOption {
+    value: string;
+    label: ReactNode;
+    icon?: ReactNode;
+    disabled?: boolean;
+    'aria-label'?: string;
+}
+interface SegmentedControlProps {
+    options: SegmentedOption[];
+    label?: ReactNode;
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string) => void;
+    name?: string;
+    size?: 'medium' | 'small';
+    disabled?: boolean;
+    className?: string;
+    'aria-label'?: string;
+}
+declare const SegmentedControl: ({ options, label, value: valueProp, defaultValue, onValueChange, name, size, disabled, className, "aria-label": ariaLabel, }: SegmentedControlProps) => react.JSX.Element;
+
+interface SelectMarkProps {
+    selected?: boolean;
+    size?: 'medium' | 'small';
+    className?: string;
+}
+declare const SelectMark: ({ selected, size, className, }: SelectMarkProps) => react.JSX.Element;
+
 /** Live result of a CSS media query, e.g. useMediaQuery('(min-width: 768px)') */
 declare const useMediaQuery: (query: string) => boolean;
 
@@ -349,5 +737,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { Checkbox, Glass, GlassButton, GlassIconButton, GlassInput, GlassPopover, GlassSlider, GlassSwitch, MenuItem, MenuSeparator, RadioButton, RadioGroup, ThemeSwitcher, Tooltip, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
-export type { CheckboxProps, ChoiceProps, ChoiceSize, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSliderProps, GlassSwitchProps, GlassVariant, MenuItemProps, RadioButtonProps, RadioGroupProps, RadioOption, ResolvedTheme, Theme, ThemeSwitcherProps, TooltipAlign, TooltipProps, TooltipSide, WallpaperProps, WallpaperVariant };
+export { Avatar, Checkbox, CodeInput, ConfirmProvider, DialogIcon, Glass, GlassAlert, GlassBadge, GlassButton, GlassCalendar, GlassDatePicker, GlassDialog, GlassIconButton, GlassInput, GlassNote, GlassPopover, GlassSlider, GlassSwitch, GlassToast, MenuItem, MenuSeparator, MessageBox, PicturePicker, RadioButton, RadioGroup, SegmentedControl, SelectMark, ThemeSwitcher, Toaster, Tooltip, Wallpaper, addDays, addMonths, getStoredTheme, getToday, initTheme, resolveTheme, setTheme, toDate, toDateKey, toast, useConfirm, useFocusTrap, useMediaQuery, useTheme };
+export type { AvatarPicture, AvatarProps, CalendarTexts, CheckboxProps, ChoiceProps, ChoiceSize, CodeInputProps, ConfirmOptions, DateRange, GlassAlertProps, GlassBadgeProps, GlassBadgeTone, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassCalendarProps, GlassDatePickerProps, GlassDialogProps, GlassDialogReason, GlassDialogSize, GlassDialogStatus, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassNoteProps, GlassNoteTone, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSliderProps, GlassSwitchProps, GlassToastProps, GlassVariant, MenuItemProps, MessageBoxProps, PicturePickerProps, RadioButtonProps, RadioGroupProps, RadioOption, ResolvedTheme, SegmentedControlProps, SegmentedOption, SelectMarkProps, Theme, ThemeSwitcherProps, ToastAction, ToastOptions, ToastPosition, ToastTone, ToasterProps, TooltipAlign, TooltipProps, TooltipSide, WallpaperProps, WallpaperVariant };

@@ -1,0 +1,275 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-16);
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.dialog::backdrop {
+  background-color: var(--glass-scrim);
+  animation: fade var(--duration-fade) var(--ease-standard);
+}
+
+.dialog[data-closing] {
+  pointer-events: none;
+}
+
+.dialog[data-closing]::backdrop {
+  animation: fade var(--duration-fade) var(--ease-standard) reverse forwards;
+}
+
+.sheet,
+.center {
+  place-items: center;
+}
+
+.panel {
+  composes: overlay from '../Glass/Glass.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  width: 100%;
+  max-height: calc(100dvh - var(--space-32));
+  padding: var(--space-16);
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  outline: none;
+  background: var(--glass-sheet);
+  animation: pop var(--duration-fade) var(--ease-sheet);
+}
+
+.dialog[data-closing] .panel {
+  animation: pop var(--duration-fade) var(--ease-standard) reverse forwards;
+}
+
+.small {
+  max-width: 340px;
+  padding: var(--space-24) 14px 14px;
+}
+
+.medium {
+  max-width: 400px;
+}
+
+.large {
+  max-width: 488px;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.header > button {
+  position: absolute;
+  left: 0;
+}
+
+.title {
+  margin: 0;
+  padding: 0 52px;
+  font: var(--type-title-active);
+  letter-spacing: var(--type-title-active-tracking);
+  text-align: center;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-20);
+  min-height: 0;
+  margin: 0 calc(var(--space-8) * -1);
+  padding: 0 var(--space-8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 var(--space-16);
+  text-align: center;
+}
+
+.plain {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 var(--space-12);
+}
+
+.heading {
+  margin: 0;
+  font: var(--type-title-secondary);
+  letter-spacing: var(--type-title-secondary-tracking);
+}
+
+.plainTitle {
+  margin: 0;
+  font: var(--type-title-active);
+  letter-spacing: var(--type-title-active-tracking);
+}
+
+.description {
+  color: var(--text-secondary);
+  font: var(--type-body-regular);
+  letter-spacing: var(--type-body-tracking);
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: var(--space-16);
+  border-radius: var(--radius-full);
+  background-color: var(--glass-fill);
+  color: var(--text-primary);
+}
+
+.icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.icon-brand,
+.icon-success {
+  background-color: var(--brand-default);
+  color: var(--on-brand);
+}
+
+.icon-warning {
+  background-color: var(--warning-tint);
+  color: var(--warning-text);
+}
+
+.icon-error {
+  background-color: var(--error-tint);
+  color: var(--error-text);
+}
+
+.icon-loading {
+  background-color: transparent;
+  color: var(--brand-text);
+}
+
+.icon-loading svg {
+  width: 56px;
+  height: 56px;
+  stroke-width: 1.5;
+}
+
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.footer > button,
+.footer > a {
+  flex: 1 1 130px;
+  width: auto;
+}
+
+.footer .secondary {
+  border-color: transparent;
+  background-color: var(--glass-fill);
+  box-shadow: none;
+}
+
+.footer .destructive {
+  color: var(--error-text);
+}
+
+@media (hover: hover) {
+  .footer .secondary.secondary.secondary:hover:enabled {
+    background-color: color-mix(
+      in srgb,
+      var(--glass-fill),
+      var(--text-primary) 8%
+    );
+  }
+
+  .footer .destructive.secondary.secondary:hover:enabled {
+    background-color: var(--glass-hover-danger);
+  }
+}
+
+.spinner {
+  animation: spin 800ms linear infinite;
+}
+
+@media (max-width: 767px) {
+  .sheet {
+    place-items: end center;
+    padding: var(--space-8);
+    padding-bottom: calc(var(--space-8) + var(--safe-bottom));
+  }
+
+  .sheet .panel {
+    max-width: 480px;
+    max-height: calc(100dvh - var(--space-48) - var(--safe-bottom));
+    animation: rise var(--duration-sheet) var(--ease-sheet);
+  }
+
+  .sheet[data-closing] .panel {
+    animation: rise var(--duration-fade) var(--ease-standard) reverse forwards;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--sheet-offset));
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .dialog[data-closing] .panel {
+    animation-name: fade;
+  }
+
+  .spinner {
+    animation-duration: 2400ms;
+  }
+}

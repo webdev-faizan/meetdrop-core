@@ -1,0 +1,220 @@
+.calendar {
+  --day-height: 44px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  width: 308px;
+  max-width: 100%;
+  color: var(--text-primary);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding-bottom: var(--space-4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 36px;
+  margin: 0;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  font: var(--type-body-semibold);
+  letter-spacing: var(--type-body-tracking);
+  cursor: pointer;
+}
+
+.title svg {
+  transition: transform var(--duration-fade) var(--ease-standard);
+}
+
+.titleOpen {
+  transform: rotate(180deg);
+}
+
+.grid,
+.months {
+  min-height: calc(var(--day-height) * 6 + 28px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekday {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font: var(--type-label-chip);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--day-height);
+}
+
+.rangeStart::before,
+.rangeMiddle::before,
+.rangeEnd::before {
+  content: '';
+  position: absolute;
+  inset: 2px 0;
+  background-color: var(--glass-hover);
+}
+
+.rangeStart::before {
+  left: calc(50% - 20px);
+  border-start-start-radius: var(--radius-full);
+  border-end-start-radius: var(--radius-full);
+}
+
+.rangeEnd::before {
+  right: calc(50% - 20px);
+  border-start-end-radius: var(--radius-full);
+  border-end-end-radius: var(--radius-full);
+}
+
+.rangeMiddle:first-child::before,
+.rangeEnd:first-child::before {
+  border-start-start-radius: var(--radius-md);
+  border-end-start-radius: var(--radius-md);
+}
+
+.rangeMiddle:last-child::before,
+.rangeStart:last-child::before {
+  border-start-end-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+}
+
+.day,
+.month {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  font: var(--type-body-regular);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.day {
+  width: 40px;
+  max-width: 100%;
+  height: 40px;
+}
+
+.day::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: space-evenly;
+  gap: var(--space-8);
+}
+
+.month {
+  height: 44px;
+  font: var(--type-body-medium);
+}
+
+@media (hover: hover) {
+  .title:hover {
+    background-color: var(--glass-selected);
+  }
+
+  .day:hover:not(.selected, .disabled),
+  .month:enabled:hover:not(.selected) {
+    background-color: var(--glass-hover);
+  }
+}
+
+.title:focus-visible,
+.day:focus-visible,
+.month:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.today {
+  box-shadow: inset 0 0 0 2px var(--brand-default);
+  font: var(--type-body-semibold);
+}
+
+.selected {
+  background: var(--brand-gradient);
+  box-shadow: var(--brand-shadow);
+  color: var(--on-brand);
+  font: var(--type-body-semibold);
+}
+
+.disabled,
+.month:disabled {
+  color: var(--text-secondary);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.control {
+  overflow: hidden;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--glass-hairline);
+}
+
+.summary {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-secondary);
+  font: var(--type-caption-regular);
+}
+
+@media (max-width: 767px) {
+  .calendar {
+    --day-height: 40px;
+  }
+
+  .day {
+    height: 38px;
+  }
+}

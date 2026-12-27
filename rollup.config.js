@@ -6,6 +6,7 @@ import { dts } from 'rollup-plugin-dts';
 import postcss from 'rollup-plugin-postcss';
 import postcssImport from 'postcss-import';
 import postcssUrl from 'postcss-url';
+import url from '@rollup/plugin-url';
 import { readFileSync } from 'fs';
 
 /**
@@ -83,6 +84,8 @@ export default libraries.flatMap(lib => {
       plugins: [
         resolve({ extensions: ['.js', '.jsx', '.ts', '.tsx'], dedupe: ['react', 'react-dom'] }),
         commonjs(),
+        // Inline images imported from JS/TS (e.g. avatar SVGs) as data URIs
+        url({ include: ['**/*.svg', '**/*.png', '**/*.jpg', '**/*.webp'], limit: Infinity }),
         typescript({ tsconfig, outDir, declaration: false, declarationDir: undefined, noEmitOnError: false }),
         // Inline images (wallpapers) used in CSS so the published package is self-contained
         postcss({ plugins: [postcssImport(), postcssUrl({ url: 'inline', maxSize: 50, fallback: 'copy' })], autoModules: true }),
@@ -94,7 +97,7 @@ export default libraries.flatMap(lib => {
       input,
       output: [{ file: `${outDir}/index.d.ts`, format: 'esm' }],
       plugins: [dts({ tsconfig }), packageFiles(lib)],
-      external: id => isExternal(id) || /\.(css|scss|less)$/.test(id),
+      external: id => isExternal(id) || /\.(css|scss|less|svg|png|jpe?g|webp)$/.test(id),
     },
   ];
 });

@@ -1,0 +1,237 @@
+.toast {
+  composes: overlay from '../Glass/Glass.module.css';
+  --toast-tint: transparent;
+  --toast-text: var(--text-primary);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 440px;
+  min-height: 74px;
+  padding: 14px;
+  border-radius: var(--radius-2xl);
+  background:
+    linear-gradient(var(--toast-tint), var(--toast-tint)), var(--glass-menu);
+}
+
+.success {
+  --toast-tint: var(--glass-success);
+  --toast-text: var(--success-text);
+}
+
+.error {
+  --toast-tint: var(--glass-error);
+  --toast-text: var(--error-text);
+}
+
+.warning {
+  --toast-tint: var(--glass-warning);
+  --toast-text: var(--warning-text);
+}
+
+.info {
+  --toast-tint: var(--glass-info);
+  --toast-text: var(--info-text);
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--glass-fill);
+}
+
+.icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.success .icon {
+  background-color: var(--success-default);
+  color: var(--on-brand);
+}
+
+.error .icon {
+  background-color: var(--error-default);
+  color: var(--text-inverse);
+}
+
+.warning .icon {
+  background-color: var(--warning-default);
+  color: var(--bg-surface);
+}
+
+.info .icon {
+  background-color: var(--info-default);
+  color: var(--bg-surface);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font: var(--type-body-semibold);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.message {
+  color: var(--text-secondary);
+  font: var(--type-caption-regular);
+}
+
+.failed {
+  color: var(--error-text);
+  font: var(--type-caption-semibold);
+}
+
+.progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--glass-selected);
+  appearance: none;
+}
+
+.progress::-webkit-progress-bar {
+  background-color: var(--glass-selected);
+}
+
+.progress::-webkit-progress-value {
+  border-radius: var(--radius-full);
+  background-color: var(--brand-default);
+  transition: width var(--duration-fade) linear;
+}
+
+.progress::-moz-progress-bar {
+  border-radius: var(--radius-full);
+  background-color: var(--brand-default);
+}
+
+.toast .action {
+  color: var(--toast-text);
+}
+
+.toast .close {
+  flex-shrink: 0;
+}
+
+.toaster {
+  position: fixed;
+  inset: auto;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - var(--space-32)));
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  pointer-events: none;
+}
+
+.bottom {
+  --toast-from: 24px;
+  bottom: calc(var(--toast-offset) + var(--safe-bottom));
+}
+
+.top {
+  --toast-from: -24px;
+  top: calc(var(--toast-offset) + var(--safe-top));
+  flex-direction: column-reverse;
+}
+
+.center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.left {
+  left: var(--space-16);
+}
+
+.right {
+  right: var(--space-16);
+}
+
+.row {
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+  transition:
+    transform var(--duration-fade) var(--ease-sheet),
+    opacity var(--duration-fade) var(--ease-standard);
+  animation: enter var(--duration-sheet) var(--ease-sheet);
+}
+
+.row[data-dragging] {
+  cursor: grabbing;
+  transition: none;
+}
+
+.row[data-closing] {
+  pointer-events: none;
+  animation: leave var(--duration-fade) var(--ease-standard) forwards;
+}
+
+.spinner {
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--toast-from));
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    animation-name: fade;
+  }
+
+  .row[data-closing] {
+    animation-name: leave;
+  }
+
+  .spinner {
+    animation-duration: 2400ms;
+  }
+}

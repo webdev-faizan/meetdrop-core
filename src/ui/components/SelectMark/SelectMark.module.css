@@ -1,0 +1,29 @@
+.mark {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  box-sizing: border-box;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  color: var(--on-brand);
+}
+
+.mark svg {
+  width: 62%;
+  height: 62%;
+}
+
+.medium {
+  width: 26px;
+  height: 26px;
+}
+
+.small {
+  width: 20px;
+  height: 20px;
+}
+
+.selected {
+  border-color: var(--brand-default);
+  background-color: var(--brand-default);
+}
