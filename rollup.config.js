@@ -5,6 +5,7 @@ import terser from '@rollup/plugin-terser';
 import { dts } from 'rollup-plugin-dts';
 import postcss from 'rollup-plugin-postcss';
 import postcssImport from 'postcss-import';
+import postcssUrl from 'postcss-url';
 import { readFileSync } from 'fs';
 
 /**
@@ -83,7 +84,8 @@ export default libraries.flatMap(lib => {
         resolve({ extensions: ['.js', '.jsx', '.ts', '.tsx'], dedupe: ['react', 'react-dom'] }),
         commonjs(),
         typescript({ tsconfig, outDir, declaration: false, declarationDir: undefined, noEmitOnError: false }),
-        postcss({ plugins: [postcssImport()], autoModules: true }),
+        // Inline images (wallpapers) used in CSS so the published package is self-contained
+        postcss({ plugins: [postcssImport(), postcssUrl({ url: 'inline', maxSize: 50, fallback: 'copy' })], autoModules: true }),
         terser(),
       ],
       external: isExternal,

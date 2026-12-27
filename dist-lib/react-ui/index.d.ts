@@ -115,6 +115,13 @@ type GlassInputProps = GlassInputTextProps | GlassInputTextareaProps | GlassInpu
 
 declare const GlassInput: react.ForwardRefExoticComponent<GlassInputProps & react.RefAttributes<GlassInputElement>>;
 
+type WallpaperVariant = 'default' | 'soft';
+interface WallpaperProps extends HTMLAttributes<HTMLDivElement> {
+    variant?: WallpaperVariant;
+}
+
+declare const Wallpaper: react.ForwardRefExoticComponent<WallpaperProps & react.RefAttributes<HTMLDivElement>>;
+
 /** Live result of a CSS media query, e.g. useMediaQuery('(min-width: 768px)') */
 declare const useMediaQuery: (query: string) => boolean;
 
@@ -140,5 +147,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { GlassButton, GlassInput, ThemeSwitcher, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
-export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, ResolvedTheme, Theme, ThemeSwitcherProps };
+export { GlassButton, GlassInput, ThemeSwitcher, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
+export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, ResolvedTheme, Theme, ThemeSwitcherProps, WallpaperProps, WallpaperVariant };

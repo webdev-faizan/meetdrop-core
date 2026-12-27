@@ -64,6 +64,15 @@ Glass segmented control for light / dark / device theme. Saves the choice automa
 <ThemeSwitcher showSystem={false} /> // light, dark only
 ```
 
+### Wallpaper
+
+Full-page MeetDrop background. Switches to the dark wallpaper with the theme and uses phone or desktop artwork by screen width.
+
+```tsx
+<Wallpaper>…page content…</Wallpaper>
+<Wallpaper variant="soft">…</Wallpaper>   // 'default' | 'soft'
+```
+
 ## Hooks
 
 | Hook                         | Description                                      |

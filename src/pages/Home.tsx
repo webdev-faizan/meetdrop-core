@@ -1,14 +1,12 @@
 import { LogIn, Plus } from 'lucide-react';
-import { GlassButton, ThemeSwitcher } from '@meetdrop/react-ui';
+import { GlassButton, ThemeSwitcher, Wallpaper } from '@meetdrop/react-ui';
 
 export const Home = () => (
-  <main
+  <Wallpaper
     style={{
-      minHeight: '100vh',
       display: 'grid',
       placeItems: 'center',
       padding: 'var(--space-24)',
-      background: 'var(--brand-gradient)',
     }}
   >
     <ThemeSwitcher style={{ position: 'fixed', top: 'var(--space-16)', right: 'var(--space-16)' }} />
@@ -22,6 +20,8 @@ export const Home = () => (
         border: '1px solid var(--glass-edge)',
         borderRadius: 'var(--radius-xl)',
         boxShadow: 'var(--glass-shadow-strong)',
+        backdropFilter: 'var(--glass-blur-strong)',
+        WebkitBackdropFilter: 'var(--glass-blur-strong)',
       }}
     >
       <h1 style={{ margin: 0, font: 'var(--type-title-large)', color: 'var(--text-primary)' }}>
@@ -37,5 +37,5 @@ export const Home = () => (
         </GlassButton>
       </div>
     </div>
-  </main>
+  </Wallpaper>
 );

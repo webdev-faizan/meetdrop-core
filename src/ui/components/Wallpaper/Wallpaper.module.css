@@ -1,0 +1,42 @@
+.wallpaper {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--text-primary);
+}
+
+.wallpaper::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-page)
+    url('../../assets/wallpapers/wallpaper-light-phone.svg') center / cover
+    no-repeat;
+  pointer-events: none;
+}
+
+.soft::before {
+  background-image: url('../../assets/wallpapers/wallpaper-soft-phone.svg');
+}
+
+.wallpaper[data-theme='dark']::before,
+[data-theme='dark'] .wallpaper:not([data-theme='light'])::before {
+  background-image: url('../../assets/wallpapers/wallpaper-dark-phone.svg');
+}
+
+@media (min-width: 768px) {
+  .wallpaper::before {
+    background-image: url('../../assets/wallpapers/wallpaper-light-desktop.svg');
+  }
+
+  .soft::before {
+    background-image: url('../../assets/wallpapers/wallpaper-soft-desktop.svg');
+  }
+
+  .wallpaper[data-theme='dark']::before,
+  [data-theme='dark'] .wallpaper:not([data-theme='light'])::before {
+    background-image: url('../../assets/wallpapers/wallpaper-dark-desktop.svg');
+  }
+}

@@ -1,26 +1,42 @@
-import { ThemeSwitcher } from '@meetdrop/react-ui';
+import { useState } from 'react';
+import { GlassButton, ThemeSwitcher, Wallpaper, type WallpaperVariant } from '@meetdrop/react-ui';
 import { GlassButtonExample } from '@/ui/components/GlassButton/GlassButton.example';
 import { GlassInputExample } from '@/ui/components/GlassInput/GlassInput.example';
 
-/** Dev-only page (/dev/ui) for previewing every UI component and state. */
-export const UiPreview = () => (
-  <main
-    style={{
-      minHeight: '100vh',
-      padding: 'var(--space-32) var(--page-edge)',
-      display: 'grid',
-      gap: 'var(--space-24)',
-      alignContent: 'start',
-      background: 'radial-gradient(circle at 15% 10%, var(--brand-tint), transparent 55%), var(--bg-page)',
-      color: 'var(--text-primary)',
-    }}
-  >
-    <header style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-12)' }}>
-      <h1 style={{ margin: 0, font: 'var(--type-title-large)', flex: 1 }}>UI preview</h1>
-      <ThemeSwitcher />
-    </header>
+const wallpapers: WallpaperVariant[] = ['default', 'soft'];
 
-    <GlassButtonExample />
-    <GlassInputExample />
-  </main>
-);
+/** Dev-only page (/dev/ui) for previewing every UI component and state. */
+export const UiPreview = () => {
+  const [wallpaper, setWallpaper] = useState<WallpaperVariant>('default');
+
+  return (
+    <Wallpaper
+      variant={wallpaper}
+      style={{
+        padding: 'var(--space-32) var(--page-edge)',
+        display: 'grid',
+        gap: 'var(--space-24)',
+        alignContent: 'start',
+      }}
+    >
+      <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-12)' }}>
+        <h1 style={{ margin: 0, font: 'var(--type-title-large)', flex: 1 }}>UI preview</h1>
+        {wallpapers.map(variant => (
+          <GlassButton
+            key={variant}
+            variant="glass"
+            size="small"
+            selected={wallpaper === variant}
+            onClick={() => setWallpaper(variant)}
+          >
+            {variant} wallpaper
+          </GlassButton>
+        ))}
+        <ThemeSwitcher />
+      </header>
+
+      <GlassButtonExample />
+      <GlassInputExample />
+    </Wallpaper>
+  );
+};
