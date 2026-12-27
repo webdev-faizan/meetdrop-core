@@ -13,6 +13,7 @@ export default defineConfig({
     alias: [
       { find: /^@meetdrop\/core$/, replacement: path.resolve(__dirname, 'src/core') },
       { find: /^@meetdrop\/react-ui$/, replacement: path.resolve(__dirname, 'src/ui') },
+      { find: /^@\//, replacement: `${path.resolve(__dirname, 'src')}/` },
     ],
   },
 
