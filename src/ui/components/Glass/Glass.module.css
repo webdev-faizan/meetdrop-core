@@ -1,0 +1,52 @@
+.surface {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--glass-edge);
+  color: var(--text-primary);
+}
+
+.light {
+  composes: surface;
+  background: var(--glass-light);
+  -webkit-backdrop-filter: var(--glass-blur-light);
+  backdrop-filter: var(--glass-blur-light);
+  box-shadow: var(--glass-shadow-light);
+}
+
+.medium {
+  composes: surface;
+  background: var(--glass-medium);
+  -webkit-backdrop-filter: var(--glass-blur-medium);
+  backdrop-filter: var(--glass-blur-medium);
+  box-shadow: var(--glass-shadow-medium);
+}
+
+.strong {
+  composes: surface;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  box-shadow: var(--glass-shadow-strong);
+}
+
+.overlay {
+  composes: surface;
+  background: var(--glass-menu);
+  -webkit-backdrop-filter: var(--glass-blur-menu);
+  backdrop-filter: var(--glass-blur-menu);
+  box-shadow: var(--glass-shadow-menu);
+}
+
+.cell {
+  composes: surface;
+  border-color: transparent;
+  background: var(--glass-cell);
+}
+
+.surface .light,
+.surface .medium,
+.surface .strong {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}

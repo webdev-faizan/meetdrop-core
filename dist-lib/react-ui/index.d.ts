@@ -1,6 +1,19 @@
 import * as react from 'react';
-import { ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, HTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, RefObject } from 'react';
+import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, RefObject } from 'react';
 export { cn } from '@meetdrop/core';
+
+type GlassVariant = 'light' | 'medium' | 'strong' | 'overlay' | 'cell';
+type GlassRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full';
+type GlassPadding = 0 | 4 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 64 | 96;
+type GlassElement = 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'nav' | 'ul';
+interface GlassProps extends HTMLAttributes<HTMLElement> {
+    as?: GlassElement;
+    variant?: GlassVariant;
+    radius?: GlassRadius;
+    padding?: GlassPadding;
+}
+
+declare const Glass: react.ForwardRefExoticComponent<GlassProps & react.RefAttributes<HTMLElement>>;
 
 type GlassButtonVariant = 'contained' | 'glass' | 'outline' | 'text' | 'link' | 'warning' | 'destructive';
 type GlassButtonSize = 'large' | 'medium' | 'small' | 'extrasmall';
@@ -177,5 +190,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { GlassButton, GlassIconButton, GlassInput, ThemeSwitcher, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
-export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, ResolvedTheme, Theme, ThemeSwitcherProps, WallpaperProps, WallpaperVariant };
+export { Glass, GlassButton, GlassIconButton, GlassInput, ThemeSwitcher, Wallpaper, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
+export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassPadding, GlassProps, GlassRadius, GlassVariant, ResolvedTheme, Theme, ThemeSwitcherProps, WallpaperProps, WallpaperVariant };

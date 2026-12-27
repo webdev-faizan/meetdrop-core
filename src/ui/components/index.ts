@@ -1,3 +1,4 @@
+export * from './Glass';
 export * from './GlassButton';
 export * from './ThemeSwitcher';
 export * from './GlassInput';

@@ -1,8 +1,8 @@
 :root,
 [data-theme='light'] {
-  --glass-light: rgb(255 255 255 / 24%);
-  --glass-medium: rgb(255 255 255 / 46%);
-  --glass-strong: rgb(255 255 255 / 70%);
+  --glass-light: rgb(205 211 206 / 30%);
+  --glass-medium: rgb(225 228 225 / 52.5%);
+  --glass-strong: rgb(236 238 236 / 76%);
   --glass-menu: rgb(255 255 255 / 66%);
   --glass-sheet: rgb(255 255 255 / 70%);
   --glass-cell: rgb(255 255 255 / 85%);
@@ -66,9 +66,9 @@
 }
 
 [data-theme='dark'] {
-  --glass-light: rgb(10 26 14 / 30%);
-  --glass-medium: rgb(10 26 14 / 42%);
-  --glass-strong: rgb(10 26 14 / 62%);
+  --glass-light: rgb(9 29 14 / 47%);
+  --glass-medium: rgb(9 29 14 / 59%);
+  --glass-strong: rgb(10 28 14 / 77%);
   --glass-menu: rgb(10 26 14 / 66%);
   --glass-sheet: rgb(10 26 14 / 70%);
   --glass-cell: rgb(255 255 255 / 8%);

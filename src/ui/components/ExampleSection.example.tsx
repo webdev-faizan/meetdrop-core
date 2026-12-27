@@ -18,6 +18,8 @@ export const exampleGrid: CSSProperties = {
   alignItems: 'start',
 };
 
+// Plain styles on purpose (not <Glass>): Glass removes blur from glass nested inside it,
+// which would hide the real look of the components shown in each section.
 export const ExampleSection = ({ title, children }: { title: string; children: ReactNode }) => (
   <section
     style={{
