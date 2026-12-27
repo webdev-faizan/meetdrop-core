@@ -2,8 +2,9 @@
  * GlassButton examples — rendered on the /dev/ui preview page.
  * Not exported from the library; for development and documentation only.
  */
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useState } from 'react';
 import { ArrowRight, Download, Paperclip, Send } from 'lucide-react';
+import { ExampleLabel as Label, ExampleSection as Section, exampleRow as row } from '../ExampleSection.example';
 import { GlassButton } from './GlassButton';
 import type { GlassButtonSize, GlassButtonVariant } from './GlassButton.types';
 
@@ -17,38 +18,6 @@ const variants: GlassButtonVariant[] = [
   'destructive',
 ];
 const sizes: GlassButtonSize[] = ['large', 'medium', 'small', 'extrasmall'];
-
-const row: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 'var(--space-12)',
-  alignItems: 'center',
-};
-
-const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section
-    style={{
-      display: 'grid',
-      gap: 'var(--space-16)',
-      padding: 'var(--space-24)',
-      background: 'var(--glass-medium)',
-      border: '1px solid var(--glass-edge)',
-      borderRadius: 'var(--radius-xl)',
-      boxShadow: 'var(--glass-shadow-medium)',
-      backdropFilter: 'var(--glass-blur-medium)',
-      WebkitBackdropFilter: 'var(--glass-blur-medium)',
-    }}
-  >
-    <h2 style={{ margin: 0, font: 'var(--type-heading-18)', color: 'var(--text-primary)' }}>{title}</h2>
-    {children}
-  </section>
-);
-
-const Label = ({ children }: { children: ReactNode }) => (
-  <span style={{ width: 96, font: 'var(--type-caption-semibold)', color: 'var(--text-secondary)' }}>
-    {children}
-  </span>
-);
 
 /** Click → loading → success → back to normal. */
 const SendFileDemo = () => {

@@ -1,5 +1,6 @@
 import { ThemeSwitcher } from '@meetdrop/react-ui';
 import { GlassButtonExample } from '@/ui/components/GlassButton/GlassButton.example';
+import { GlassInputExample } from '@/ui/components/GlassInput/GlassInput.example';
 
 /** Dev-only page (/dev/ui) for previewing every UI component and state. */
 export const UiPreview = () => (
@@ -20,5 +21,6 @@ export const UiPreview = () => (
     </header>
 
     <GlassButtonExample />
+    <GlassInputExample />
   </main>
 );

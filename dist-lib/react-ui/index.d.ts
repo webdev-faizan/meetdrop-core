@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, HTMLAttributes, RefObject } from 'react';
+import { ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, HTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, RefObject } from 'react';
 export { cn } from '@meetdrop/core';
 
 type GlassButtonVariant = 'contained' | 'glass' | 'outline' | 'text' | 'link' | 'warning' | 'destructive';
@@ -37,6 +37,84 @@ interface ThemeSwitcherProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCha
 /** Glass segmented control for choosing light, dark or device theme. */
 declare const ThemeSwitcher: ({ showSystem, className, ...rest }: ThemeSwitcherProps) => react.JSX.Element;
 
+type GlassInputVariant = 'text' | 'textarea' | 'select' | 'autocomplete';
+type GlassInputSize = 'large' | 'medium' | 'small';
+type GlassInputElement = HTMLInputElement | HTMLTextAreaElement | HTMLDivElement;
+type GlassInputType = 'text' | 'email' | 'number' | 'password' | 'search' | 'tel' | 'url';
+interface GlassInputOption {
+    label: string;
+    value: string;
+    description?: string;
+    startIcon?: ReactNode;
+    endIcon?: ReactNode;
+    disabled?: boolean;
+    destructive?: boolean;
+}
+interface GlassInputBaseProps {
+    id?: string;
+    name?: string;
+    label?: ReactNode;
+    helperText?: ReactNode;
+    error?: ReactNode;
+    placeholder?: string;
+    size?: GlassInputSize;
+    startIcon?: ReactNode;
+    endIcon?: ReactNode;
+    clearable?: boolean;
+    loading?: boolean;
+    disabled?: boolean;
+    readOnly?: boolean;
+    required?: boolean;
+    className?: string;
+    'aria-label'?: string;
+}
+interface GlassInputTextValueProps {
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string) => void;
+    showCount?: boolean;
+}
+type ManagedProps = keyof GlassInputBaseProps | keyof GlassInputTextValueProps | 'children';
+type GlassInputTextProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<InputHTMLAttributes<HTMLInputElement>, ManagedProps | 'type'> & {
+    variant?: 'text';
+    type?: GlassInputType;
+    maxRows?: undefined;
+};
+type GlassInputTextareaProps = GlassInputBaseProps & GlassInputTextValueProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, ManagedProps> & {
+    variant: 'textarea';
+    maxRows?: number;
+};
+interface GlassInputOptionsProps extends GlassInputBaseProps {
+    variant: 'select' | 'autocomplete';
+    options: GlassInputOption[];
+    renderValue?: (selected: GlassInputOption[]) => string;
+    filterOptions?: false | ((options: GlassInputOption[], query: string) => GlassInputOption[]);
+    onSearch?: (query: string) => void;
+    onOpen?: () => void;
+    onClose?: () => void;
+    onFocus?: FocusEventHandler<HTMLElement>;
+    onBlur?: FocusEventHandler<HTMLElement>;
+    loadingText?: ReactNode;
+    emptyText?: ReactNode;
+    panelMaxHeight?: number;
+}
+interface GlassInputSingleSelectProps extends GlassInputOptionsProps {
+    multiple?: false;
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string, option: GlassInputOption | null) => void;
+}
+interface GlassInputMultiSelectProps extends GlassInputOptionsProps {
+    multiple: true;
+    value?: string[];
+    defaultValue?: string[];
+    onValueChange?: (value: string[], option: GlassInputOption | null) => void;
+}
+type GlassInputSelectProps = GlassInputSingleSelectProps | GlassInputMultiSelectProps;
+type GlassInputProps = GlassInputTextProps | GlassInputTextareaProps | GlassInputSelectProps;
+
+declare const GlassInput: react.ForwardRefExoticComponent<GlassInputProps & react.RefAttributes<GlassInputElement>>;
+
 /** Live result of a CSS media query, e.g. useMediaQuery('(min-width: 768px)') */
 declare const useMediaQuery: (query: string) => boolean;
 
@@ -62,5 +140,5 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { GlassButton, ThemeSwitcher, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
-export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, ResolvedTheme, Theme, ThemeSwitcherProps };
+export { GlassButton, GlassInput, ThemeSwitcher, getStoredTheme, initTheme, resolveTheme, setTheme, useFocusTrap, useMediaQuery, useTheme };
+export type { GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, ResolvedTheme, Theme, ThemeSwitcherProps };
