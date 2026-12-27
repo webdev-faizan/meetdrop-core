@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Voice Morpher</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --panel: #11111a; --border: #1e1e2e;
+    --text: #e2e8f0; --muted: #4a4a6a;
+  }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-start;
+    padding: 24px 16px 48px; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(30,30,46,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,30,46,0.5) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
+  }
+  .container { position: relative; z-index: 1; width: 100%; max-width: 600px; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 12vw, 76px); letter-spacing: 6px;
+    background: linear-gradient(135deg, #fff 0%, #9090b0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;
+  }
+  header p { color: var(--muted); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; margin-top: 4px; }
+
+  /* Waveform */
+  .waveform-wrap {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px 10px;
+    margin-bottom: 18px; position: relative; overflow: hidden;
+  }
+  .waveform-label { font-size: 9px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+  canvas { width: 100%; height: 68px; display: block; margin-top: 8px; }
+
+  .section-label { font-size: 9px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; padding-left: 2px; }
+
+  /* Voice grid */
+  .modes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 9px; margin-bottom: 18px; }
+  @media(max-width:480px){ .modes-grid { grid-template-columns: repeat(3,1fr); } }
+
+  .mode-btn {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 6px;
+    cursor: pointer; text-align: center;
+    transition: all 0.22s ease; position: relative; overflow: hidden; user-select: none;
+  }
+  .mode-btn::after {
+    content: ''; position: absolute; inset: 0; opacity: 0;
+    transition: opacity 0.22s; border-radius: 10px;
+    background: radial-gradient(circle at 50% 130%, var(--g,rgba(255,255,255,0.1)), transparent 70%);
+  }
+  .mode-btn.active::after { opacity: 1; }
+  .mode-btn.active { border-color: var(--c,#fff); box-shadow: 0 0 18px var(--g,rgba(255,255,255,0.2)); }
+
+  .mode-btn[data-mode="normal"]   { --c:#22c55e; --g:rgba(34,197,94,0.3); }
+  .mode-btn[data-mode="male"]     { --c:#3b82f6; --g:rgba(59,130,246,0.3); }
+  .mode-btn[data-mode="female"]   { --c:#ec4899; --g:rgba(236,72,153,0.3); }
+  .mode-btn[data-mode="child"]    { --c:#f59e0b; --g:rgba(245,158,11,0.3); }
+  .mode-btn[data-mode="robot"]    { --c:#06b6d4; --g:rgba(6,182,212,0.3); }
+  .mode-btn[data-mode="alien"]    { --c:#a855f7; --g:rgba(168,85,247,0.3); }
+  .mode-btn[data-mode="cave"]     { --c:#a8a29e; --g:rgba(168,162,158,0.3); }
+  .mode-btn[data-mode="ghost"]    { --c:#bae6fd; --g:rgba(186,230,253,0.25); }
+  .mode-btn[data-mode="demon"]    { --c:#ef4444; --g:rgba(239,68,68,0.3); }
+  .mode-btn[data-mode="chipmunk"] { --c:#fb923c; --g:rgba(251,146,60,0.3); }
+  .mode-btn[data-mode="giant"]    { --c:#64748b; --g:rgba(100,116,139,0.3); }
+  .mode-btn[data-mode="radio"]    { --c:#84cc16; --g:rgba(132,204,22,0.3); }
+
+  .mode-btn .icon { font-size: 22px; display: block; margin-bottom: 5px; position: relative; z-index: 1; transition: transform 0.2s; }
+  .mode-btn.active .icon { transform: scale(1.18); }
+  .mode-btn .label { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:1.5px; position:relative; z-index:1; display:block; transition:color 0.2s; }
+  .mode-btn.active .label { color: var(--c); }
+  .mode-btn .sub { font-size:8px; color:var(--muted); letter-spacing:0.5px; position:relative; z-index:1; display:block; margin-top:2px; }
+
+  /* Sliders */
+  .sliders { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .slider-row { display:flex; align-items:center; gap:12px; margin-bottom:11px; }
+  .slider-row:last-child { margin-bottom:0; }
+  .slider-row label { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); width:76px; flex-shrink:0; }
+  input[type=range] { flex:1; appearance:none; height:3px; background:var(--border); border-radius:2px; outline:none; cursor:pointer; }
+  input[type=range]::-webkit-slider-thumb { appearance:none; width:13px; height:13px; border-radius:50%; background:var(--text); cursor:pointer; transition:transform 0.15s; }
+  input[type=range]::-webkit-slider-thumb:hover { transform:scale(1.3); }
+  .slider-val { font-size:10px; color:var(--text); width:38px; text-align:right; flex-shrink:0; }
+
+  /* Actions */
+  .actions { display:flex; gap:10px; }
+  .btn-record, .btn-play {
+    flex:1; padding:14px; border-radius:10px;
+    font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:2px;
+    cursor:pointer; transition:all 0.2s; border:1px solid;
+  }
+  .btn-record { background:#1a1a2e; border-color:var(--border); color:var(--text); }
+  .btn-record.recording { background:#1a0a0a; border-color:#ef4444; color:#ef4444; animation:rec 1.2s ease-in-out infinite; }
+  @keyframes rec { 0%,100%{box-shadow:0 0 14px rgba(239,68,68,0.3)} 50%{box-shadow:0 0 28px rgba(239,68,68,0.6)} }
+  .btn-play { background:#0d190d; border-color:#22c55e44; color:#22c55e; }
+  .btn-play:disabled { opacity:0.3; cursor:not-allowed; }
+  .btn-play:not(:disabled):hover { box-shadow:0 0 16px rgba(34,197,94,0.3); }
+
+  .status-bar { margin-top:12px; text-align:center; font-size:9px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; min-height:14px; }
+  .status-bar.active { color:#ef4444; }
+  .status-bar.ready  { color:#22c55e; }
+
+  .orb { position:fixed; width:260px; height:260px; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; transition:background 0.8s ease; }
+  .orb-1 { top:-70px; right:-70px; }
+  .orb-2 { bottom:-70px; left:-70px; }
+
+  /* Robot flicker */
+  @keyframes flicker { 0%,100%{opacity:1} 91%{opacity:1} 92%{opacity:.4} 94%{opacity:1} 96%{opacity:.6} 97%{opacity:1} }
+  .robot-flicker { animation: flicker 2.5s infinite; }
+</style>
+</head>
+<body>
+<div class="orb orb-1" id="orb1" style="background:rgba(34,197,94,0.08)"></div>
+<div class="orb orb-2" id="orb2" style="background:rgba(34,197,94,0.04)"></div>
+
+<div class="container">
+  <header>
+    <h1>VOICE MORPH</h1>
+    <p>12 real-time voices · Web Audio API</p>
+  </header>
+
+  <div class="waveform-wrap" id="waveWrap">
+    <div class="waveform-label">Live · <span id="activeLabel">Normal</span></div>
+    <canvas id="waveCanvas" height="68"></canvas>
+  </div>
+
+  <div class="section-label">Pick a voice</div>
+
+  <div class="modes-grid">
+    <button class="mode-btn active" data-mode="normal"   onclick="setMode('normal')">
+      <span class="icon">🎙</span><span class="label">Normal</span><span class="sub">Original</span></button>
+    <button class="mode-btn" data-mode="male"     onclick="setMode('male')">
+      <span class="icon">👨</span><span class="label">Male</span><span class="sub">−5 semi</span></button>
+    <button class="mode-btn" data-mode="female"   onclick="setMode('female')">
+      <span class="icon">👩</span><span class="label">Female</span><span class="sub">+6 semi</span></button>
+    <button class="mode-btn" data-mode="child"    onclick="setMode('child')">
+      <span class="icon">🧒</span><span class="label">Child</span><span class="sub">+9 semi</span></button>
+    <button class="mode-btn" data-mode="robot"    onclick="setMode('robot')">
+      <span class="icon">🤖</span><span class="label">Robot</span><span class="sub">Ring mod</span></button>
+    <button class="mode-btn" data-mode="alien"    onclick="setMode('alien')">
+      <span class="icon">👽</span><span class="label">Alien</span><span class="sub">Tremolo</span></button>
+    <button class="mode-btn" data-mode="cave"     onclick="setMode('cave')">
+      <span class="icon">🏔</span><span class="label">Cave</span><span class="sub">Deep echo</span></button>
+    <button class="mode-btn" data-mode="ghost"    onclick="setMode('ghost')">
+      <span class="icon">👻</span><span class="label">Ghost</span><span class="sub">Hollow</span></button>
+    <button class="mode-btn" data-mode="demon"    onclick="setMode('demon')">
+      <span class="icon">😈</span><span class="label">Demon</span><span class="sub">Distorted</span></button>
+    <button class="mode-btn" data-mode="chipmunk" onclick="setMode('chipmunk')">
+      <span class="icon">🐿</span><span class="label">Chipmunk</span><span class="sub">+12 semi</span></button>
+    <button class="mode-btn" data-mode="giant"    onclick="setMode('giant')">
+      <span class="icon">🦣</span><span class="label">Giant</span><span class="sub">−10 + sub</span></button>
+    <button class="mode-btn" data-mode="radio"    onclick="setMode('radio')">
+      <span class="icon">📻</span><span class="label">Radio</span><span class="sub">Lo-fi</span></button>
+  </div>
+
+  <div class="sliders">
+    <div class="slider-row">
+      <label>Pitch</label>
+      <input type="range" id="pitchSlider" min="-12" max="12" value="0" step="0.5" oninput="onPitch(this.value)"/>
+      <span class="slider-val" id="pitchVal">0</span>
+    </div>
+    <div class="slider-row">
+      <label>Formant</label>
+      <input type="range" id="formantSlider" min="200" max="4000" value="1000" oninput="onFormant(this.value)"/>
+      <span class="slider-val" id="formantVal">1k</span>
+    </div>
+    <div class="slider-row">
+      <label>Gain</label>
+      <input type="range" id="gainSlider" min="0.3" max="2" value="1" step="0.05" oninput="onGain(this.value)"/>
+      <span class="slider-val" id="gainVal">1.00</span>
+    </div>
+    <div class="slider-row">
+      <label>FX Mix</label>
+      <input type="range" id="fxSlider" min="0" max="1" value="0" step="0.01" oninput="onFx(this.value)"/>
+      <span class="slider-val" id="fxVal">0%</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-record" id="recordBtn" onclick="toggleRecord()">⏺ RECORD</button>
+    <button class="btn-play"   id="playBtn"   onclick="playback()" disabled>▶ PLAY BACK</button>
+  </div>
+  <div class="status-bar" id="statusBar">— SELECT A VOICE AND SPEAK —</div>
+</div>
+
+<script>
+// ── State
+let ctx, mic, src, analyser, pitchProc, formant, lowShelf, highShelf, gn, dest;
+let ringOsc, ringMix, tremoloOsc, tremoloMix;
+let delayN, delayFb, delayWet, delayDry;
+let distNode, distMix, radioMix, dryGain;
+let currentMode = 'normal';
+let isRec = false, recorder, chunks = [], blob = null;
+
+// ── Mode configs
+const M = {
+  normal:   { n:'Normal',   e:'🎙', pitch:0,   form:1000, gain:1.0, low:0,   hi:0,  fx:0,    desc:'Your original voice' },
+  male:     { n:'Male',     e:'👨', pitch:-5,  form:700,  gain:1.2, low:8,   hi:-4, fx:0,    desc:'Deep & masculine' },
+  female:   { n:'Female',   e:'👩', pitch:6,   form:2800, gain:1.0, low:-3,  hi:6,  fx:0,    desc:'Bright & feminine' },
+  child:    { n:'Child',    e:'🧒', pitch:9,   form:3200, gain:1.1, low:-5,  hi:8,  fx:0.15, desc:'Young & playful' },
+  robot:    { n:'Robot',    e:'🤖', pitch:0,   form:1200, gain:1.0, low:2,   hi:0,  fx:0.85, desc:'Metallic ring modulation' },
+  alien:    { n:'Alien',    e:'👽', pitch:4,   form:2000, gain:0.9, low:0,   hi:4,  fx:0.75, desc:'Wobbly tremolo warp' },
+  cave:     { n:'Cave',     e:'🏔', pitch:-2,  form:800,  gain:1.0, low:5,   hi:-2, fx:0.8,  desc:'Deep cavernous echo' },
+  ghost:    { n:'Ghost',    e:'👻', pitch:3,   form:2400, gain:0.65,low:-5,  hi:8,  fx:0.65, desc:'Eerie & hollow' },
+  demon:    { n:'Demon',    e:'😈', pitch:-10, form:600,  gain:1.3, low:10,  hi:-6, fx:0.7,  desc:'Dark distorted growl' },
+  chipmunk: { n:'Chipmunk', e:'🐿', pitch:12,  form:3500, gain:0.85,low:-8,  hi:10, fx:0,    desc:'Tiny & super squeaky' },
+  giant:    { n:'Giant',    e:'🦣', pitch:-10, form:500,  gain:1.4, low:12,  hi:-8, fx:0.35, desc:'Massive & boomy' },
+  radio:    { n:'Radio',    e:'📻', pitch:0,   form:1000, gain:1.3, low:0,   hi:0,  fx:0.92, desc:'Lo-fi telephone filter' },
+};
+
+const COLORS = {
+  normal:'#22c55e', male:'#3b82f6', female:'#ec4899', child:'#f59e0b',
+  robot:'#06b6d4',  alien:'#a855f7', cave:'#a8a29e',  ghost:'#bae6fd',
+  demon:'#ef4444',  chipmunk:'#fb923c', giant:'#64748b', radio:'#84cc16',
+};
+
+// ── Audio init
+async function initAudio() {
+  if (ctx) return true;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  try {
+    mic = await navigator.mediaDevices.getUserMedia({ audio:true, video:false });
+  } catch { setStatus('MICROPHONE ACCESS DENIED','error'); return false; }
+
+  src      = ctx.createMediaStreamSource(mic);
+  analyser = ctx.createAnalyser();
+  analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.8;
+  gn       = ctx.createGain();
+  dest     = ctx.createMediaStreamDestination();
+
+  // Pitch (ScriptProcessor resampling)
+  pitchProc = ctx.createScriptProcessor(2048, 1, 1);
+  let pf = 1.0, phase = 0;
+  const circ = new Float32Array(8192); let wp = 0;
+  pitchProc.onaudioprocess = e => {
+    const inp = e.inputBuffer.getChannelData(0);
+    const out = e.outputBuffer.getChannelData(0);
+    const N = inp.length;
+    for (let i=0;i<N;i++){circ[wp%circ.length]=inp[i];wp++;}
+    for (let i=0;i<N;i++){
+      const r=Math.floor(phase)%circ.length, n=(r+1)%circ.length, f=phase-Math.floor(phase);
+      out[i]=circ[r]*(1-f)+circ[n]*f;
+      phase+=pf; if(phase>circ.length*10)phase-=circ.length*9;
+    }
+  };
+  pitchProc._set = s => { pf = Math.pow(2, s/12); };
+
+  // Filters
+  formant   = ctx.createBiquadFilter(); formant.type='peaking'; formant.Q.value=1.2;
+  lowShelf  = ctx.createBiquadFilter(); lowShelf.type='lowshelf';  lowShelf.frequency.value=400;
+  highShelf = ctx.createBiquadFilter(); highShelf.type='highshelf'; highShelf.frequency.value=3000;
+
+  // Robot: ring modulator
+  ringOsc = ctx.createOscillator(); ringOsc.type='square'; ringOsc.frequency.value=60;
+  ringMix = ctx.createGain(); ringMix.gain.value=0;
+  ringOsc.start();
+
+  // Alien: tremolo
+  tremoloOsc = ctx.createOscillator(); tremoloOsc.type='sine'; tremoloOsc.frequency.value=9;
+  tremoloMix = ctx.createGain(); tremoloMix.gain.value=0;
+  tremoloOsc.start();
+
+  // Cave: delay
+  delayN  = ctx.createDelay(2.5); delayN.delayTime.value=0.38;
+  delayFb = ctx.createGain(); delayFb.gain.value=0.55;
+  delayWet= ctx.createGain(); delayWet.gain.value=0;
+  delayDry= ctx.createGain(); delayDry.gain.value=1;
+  delayN.connect(delayFb); delayFb.connect(delayN); // feedback loop
+
+  // Demon: distortion
+  distNode = ctx.createWaveShaper();
+  distNode.curve = makeCurve(220); distNode.oversample='4x';
+  distMix = ctx.createGain(); distMix.gain.value=0;
+
+  // Radio: bandpass
+  const radioLow  = ctx.createBiquadFilter(); radioLow.type='highpass'; radioLow.frequency.value=500;
+  const radioHigh = ctx.createBiquadFilter(); radioHigh.type='lowpass';  radioHigh.frequency.value=2800;
+  radioMix = ctx.createGain(); radioMix.gain.value=0;
+
+  // Dry path
+  dryGain = ctx.createGain(); dryGain.gain.value=1;
+
+  // Wire it all up
+  src.connect(analyser);
+  analyser.connect(pitchProc);
+  pitchProc.connect(formant);
+  formant.connect(lowShelf);
+  lowShelf.connect(highShelf);
+
+  const pre = highShelf; // convenience alias
+
+  // dry
+  pre.connect(dryGain);     dryGain.connect(gn);
+  // delay (cave/ghost)
+  pre.connect(delayDry);    delayDry.connect(gn);
+  pre.connect(delayN);      delayWet.connect(gn);
+  // ring mod (robot) — oscillator modulates gain param of ringMix
+  pre.connect(ringMix);     ringOsc.connect(ringMix.gain); ringMix.connect(gn);
+  // tremolo (alien/ghost) — oscillator modulates gain param of tremoloMix
+  pre.connect(tremoloMix);  tremoloOsc.connect(tremoloMix.gain); tremoloMix.connect(gn);
+  // distortion (demon)
+  pre.connect(distNode);    distNode.connect(distMix); distMix.connect(gn);
+  // radio
+  pre.connect(radioLow);    radioLow.connect(radioHigh); radioHigh.connect(radioMix); radioMix.connect(gn);
+
+  gn.connect(dest);
+
+  startWave();
+  setStatus('READY · SELECT A VOICE AND SPEAK','ready');
+  return true;
+}
+
+function makeCurve(amt) {
+  const n=256, c=new Float32Array(n);
+  for(let i=0;i<n;i++){const x=(i*2)/n-1; c[i]=((Math.PI+amt)*x)/(Math.PI+amt*Math.abs(x));}
+  return c;
+}
+
+// ── Apply audio settings for a mode
+function applyAudio(mode, fxOverride) {
+  if (!ctx) return;
+  const cfg = M[mode];
+  const fx  = fxOverride !== undefined ? fxOverride : cfg.fx;
+  const dry = Math.max(0, 1 - fx);
+  const t   = ctx.currentTime, e = 0.05;
+
+  pitchProc._set(parseFloat(document.getElementById('pitchSlider').value));
+  formant.frequency.setTargetAtTime(parseFloat(document.getElementById('formantSlider').value), t, e);
+  gn.gain.setTargetAtTime(parseFloat(document.getElementById('gainSlider').value), t, e);
+  lowShelf.gain.setTargetAtTime(cfg.low, t, e);
+  highShelf.gain.setTargetAtTime(cfg.hi, t, e);
+
+  // Reset all fx
+  dryGain.gain.setTargetAtTime(dry, t, e);
+  ringMix.gain.setTargetAtTime(0, t, e);
+  tremoloMix.gain.setTargetAtTime(0, t, e);
+  delayWet.gain.setTargetAtTime(0, t, e);
+  delayDry.gain.setTargetAtTime(1, t, e);
+  distMix.gain.setTargetAtTime(0, t, e);
+  radioMix.gain.setTargetAtTime(0, t, e);
+
+  if (mode === 'robot') {
+    ringOsc.frequency.setTargetAtTime(55, t, e);
+    ringMix.gain.setTargetAtTime(fx * 0.7, t, e);
+    dryGain.gain.setTargetAtTime(dry * 0.25, t, e);
+  } else if (mode === 'alien') {
+    tremoloOsc.frequency.setTargetAtTime(11, t, e);
+    tremoloMix.gain.setTargetAtTime(fx * 0.6, t, e);
+    dryGain.gain.setTargetAtTime(dry * 0.5, t, e);
+  } else if (mode === 'cave') {
+    delayN.delayTime.setTargetAtTime(0.4, t, e);
+    delayFb.gain.setTargetAtTime(0.58, t, e);
+    delayWet.gain.setTargetAtTime(fx, t, e);
+    delayDry.gain.setTargetAtTime(dry, t, e);
+    dryGain.gain.setTargetAtTime(0, t, e);
+  } else if (mode === 'ghost') {
+    delayN.delayTime.setTargetAtTime(0.09, t, e);
+    delayFb.gain.setTargetAtTime(0.3, t, e);
+    delayWet.gain.setTargetAtTime(fx * 0.7, t, e);
+    delayDry.gain.setTargetAtTime(dry * 0.5, t, e);
+    dryGain.gain.setTargetAtTime(0, t, e);
+    tremoloOsc.frequency.setTargetAtTime(3.5, t, e);
+    tremoloMix.gain.setTargetAtTime(fx * 0.35, t, e);
+  } else if (mode === 'demon') {
+    distMix.gain.setTargetAtTime(fx, t, e);
+    dryGain.gain.setTargetAtTime(dry * 0.2, t, e);
+  } else if (mode === 'radio') {
+    radioMix.gain.setTargetAtTime(fx, t, e);
+    dryGain.gain.setTargetAtTime(0, t, e);
+  } else if (mode === 'giant') {
+    delayN.delayTime.setTargetAtTime(0.14, t, e);
+    delayFb.gain.setTargetAtTime(0.22, t, e);
+    delayWet.gain.setTargetAtTime(fx, t, e);
+    delayDry.gain.setTargetAtTime(0, t, e);
+    dryGain.gain.setTargetAtTime(dry, t, e);
+  } else if (mode === 'child') {
+    delayN.delayTime.setTargetAtTime(0.02, t, e);
+    delayFb.gain.setTargetAtTime(0.08, t, e);
+    delayWet.gain.setTargetAtTime(fx * 0.4, t, e);
+    delayDry.gain.setTargetAtTime(0, t, e);
+    dryGain.gain.setTargetAtTime(dry, t, e);
+  }
+}
+
+// ── setMode
+async function setMode(mode) {
+  currentMode = mode;
+  const cfg = M[mode];
+
+  document.querySelectorAll('.mode-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === mode)
+  );
+  document.getElementById('activeLabel').textContent = cfg.n;
+
+  // sync sliders to mode defaults
+  document.getElementById('pitchSlider').value   = cfg.pitch;
+  document.getElementById('formantSlider').value = cfg.form;
+  document.getElementById('gainSlider').value    = cfg.gain;
+  document.getElementById('fxSlider').value      = cfg.fx;
+  refreshLabels(cfg.pitch, cfg.form, cfg.gain, cfg.fx);
+
+  // orb colors
+  const c = COLORS[mode];
+  const rgb = hexRgb(c);
+  document.getElementById('orb1').style.background = `rgba(${rgb},0.13)`;
+  document.getElementById('orb2').style.background = `rgba(${rgb},0.06)`;
+
+  // robot flicker on waveform
+  document.getElementById('waveWrap').classList.toggle('robot-flicker', mode==='robot');
+
+  setStatus(`${cfg.n.toUpperCase()} · ${cfg.desc.toUpperCase()}`, 'ready');
+
+  const ok = await initAudio();
+  if (ok) applyAudio(mode);
+}
+
+// ── Slider handlers
+function onPitch(v) {
+  document.getElementById('pitchVal').textContent = v>0?'+'+v:v;
+  if (pitchProc) pitchProc._set(parseFloat(v));
+}
+function onFormant(v) {
+  document.getElementById('formantVal').textContent = v>=1000?(v/1000).toFixed(1)+'k':v;
+  if (formant) formant.frequency.value = parseFloat(v);
+}
+function onGain(v) {
+  document.getElementById('gainVal').textContent = parseFloat(v).toFixed(2);
+  if (gn && ctx) gn.gain.setTargetAtTime(parseFloat(v), ctx.currentTime, 0.05);
+}
+function onFx(v) {
+  document.getElementById('fxVal').textContent = Math.round(v*100)+'%';
+  if (ctx) applyAudio(currentMode, parseFloat(v));
+}
+function refreshLabels(pitch, form, gain, fx) {
+  onPitch(pitch); onFormant(form); onGain(gain); onFx(fx);
+}
+
+// ── Record / Playback
+async function toggleRecord() {
+  const ok = await initAudio();
+  if (!ok || !dest) return;
+  isRec ? stopRec() : startRec();
+}
+function startRec() {
+  chunks = []; blob = null;
+  document.getElementById('playBtn').disabled = true;
+  recorder = new MediaRecorder(dest.stream);
+  recorder.ondataavailable = e => { if(e.data.size>0)chunks.push(e.data); };
+  recorder.onstop = () => {
+    blob = new Blob(chunks, {type:'audio/webm'});
+    document.getElementById('playBtn').disabled = false;
+    setStatus('RECORDING SAVED · PRESS PLAY','ready');
+  };
+  recorder.start(100); isRec=true;
+  const b=document.getElementById('recordBtn');
+  b.textContent='⏹ STOP'; b.classList.add('recording');
+  setStatus('● RECORDING...','active');
+}
+function stopRec() {
+  if(recorder?.state!=='inactive') recorder.stop();
+  isRec=false;
+  const b=document.getElementById('recordBtn');
+  b.textContent='⏺ RECORD'; b.classList.remove('recording');
+}
+function playback() {
+  if(!blob) return;
+  const url=URL.createObjectURL(blob);
+  const a=new Audio(url); a.play();
+  setStatus('▶ PLAYING BACK MORPHED VOICE...','ready');
+  a.onended=()=>{ URL.revokeObjectURL(url); setStatus('DONE · RECORD AGAIN?',''); };
+}
+
+// ── Waveform
+function startWave() {
+  const cv=document.getElementById('waveCanvas'), c=cv.getContext('2d');
+  (function draw(){
+    requestAnimationFrame(draw);
+    const dpr=devicePixelRatio||1;
+    cv.width=cv.offsetWidth*dpr; cv.height=cv.offsetHeight*dpr;
+    c.scale(dpr,dpr);
+    const W=cv.offsetWidth, H=cv.offsetHeight;
+    c.clearRect(0,0,W,H);
+    const d=new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteTimeDomainData(d);
+    const col=COLORS[currentMode]||'#22c55e';
+    c.beginPath(); c.strokeStyle=col; c.lineWidth=2;
+    c.shadowBlur=10; c.shadowColor=col;
+    const sw=W/d.length; let x=0;
+    for(let i=0;i<d.length;i++){
+      const y=((d[i]/128)*H)/2;
+      i===0?c.moveTo(x,y):c.lineTo(x,y); x+=sw;
+    }
+    c.stroke();
+  })();
+}
+
+// ── Helpers
+function setStatus(msg,type=''){
+  const el=document.getElementById('statusBar');
+  el.textContent=msg; el.className='status-bar '+type;
+}
+function hexRgb(hex){
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+</script>
+</body>
+</html>
