@@ -8,10 +8,9 @@
 
 body {
   margin: 0;
-  font-family: var(--md-font-sans);
-  font-size: var(--md-text-md);
-  line-height: var(--md-leading-normal);
-  color: var(--md-color-text);
-  background: var(--md-color-bg);
+  font: var(--type-body-regular);
+  letter-spacing: var(--type-body-tracking);
+  color: var(--text-primary);
+  background: var(--bg-page);
   -webkit-font-smoothing: antialiased;
 }

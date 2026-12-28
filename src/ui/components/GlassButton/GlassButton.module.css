@@ -237,9 +237,11 @@
   font-weight: var(--weight-bold);
 }
 
-.link.interactive:hover {
-  text-decoration-color: currentcolor;
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .link.interactive:hover {
+    text-decoration-color: currentcolor;
+    text-decoration-thickness: 2px;
+  }
 }
 
 .link.interactive:active {

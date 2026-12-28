@@ -1,4 +1,4 @@
-import { LogIn, Plus } from 'lucide-react';
+import { LayoutGrid, LogIn, Plus } from 'lucide-react';
 import { GlassButton, ThemeSwitcher, Wallpaper } from '@meetdrop/react-ui';
 
 export const Home = () => (
@@ -36,6 +36,11 @@ export const Home = () => (
           Join session
         </GlassButton>
       </div>
+      {import.meta.env.DEV && (
+        <GlassButton variant="text" size="small" href="/dev/ui" startIcon={<LayoutGrid />}>
+          Preview components
+        </GlassButton>
+      )}
     </div>
   </Wallpaper>
 );

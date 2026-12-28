@@ -26,7 +26,7 @@ export const Example = () => (
 );
 ```
 
-Styles and design tokens (CSS variables prefixed `--md-`) are bundled and injected automatically — no separate CSS import is needed.
+Styles and design tokens (plain CSS variables such as `--brand-default` and `--glass-medium`) are bundled and injected automatically — no separate CSS import is needed.
 
 ### Theme
 

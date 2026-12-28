@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { GlassButton, ThemeSwitcher, Wallpaper, type WallpaperVariant } from '@meetdrop/react-ui';
+import { TypographyExample } from '@/ui/components/Typography/Typography.example';
 import { ThrownFileExample } from '@/ui/components/ThrownFile/ThrownFile.example';
 import { PeopleExample } from '@/ui/components/People/People.example';
 import { LayoutExample } from '@/ui/layout/Layout.example';
@@ -61,6 +62,7 @@ export const UiPreview = () => {
       </header>
 
       {/* Newest first — add each new component's example at the TOP of this list */}
+      <TypographyExample />
       <ThrownFileExample />
       <PeopleExample />
       <LayoutExample />

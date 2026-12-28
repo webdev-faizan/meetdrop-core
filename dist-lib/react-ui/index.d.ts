@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, ReactElement, RefObject, AriaAttributes, MouseEventHandler, SVGProps, CSSProperties } from 'react';
+import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, FocusEventHandler, ReactElement, RefObject, AriaAttributes, MouseEventHandler, SVGProps, CSSProperties, ElementType, ComponentPropsWithoutRef } from 'react';
 export { cn } from '@meetdrop/core';
 
 type GlassVariant = 'light' | 'medium' | 'strong' | 'overlay' | 'cell';
@@ -923,6 +923,19 @@ declare const ThrownFile: react.ForwardRefExoticComponent<ThrownFileProps & reac
 
 declare const formatFileSize: (bytes: number) => string;
 
+type TypographyVariant = 'display' | 'titleLarge' | 'titleSecondary' | 'titleActive' | 'heading18' | 'heading16' | 'bodyRegular' | 'bodyMedium' | 'bodySemibold' | 'bodyBold' | 'row' | 'labelButton' | 'captionRegular' | 'captionSemibold' | 'captionBold' | 'small' | 'labelChip' | 'badge' | 'micro' | 'otpDigit' | 'mono';
+type TypographyColor = 'primary' | 'secondary' | 'brand' | 'success' | 'error' | 'warning' | 'info' | 'inverse' | 'inverseSecondary' | 'onBrand' | 'disabled' | 'inherit';
+interface TypographyOwnProps<T extends ElementType> {
+    as?: T;
+    variant?: TypographyVariant;
+    color?: TypographyColor;
+    align?: 'start' | 'center' | 'end';
+    lines?: number;
+}
+type TypographyProps<T extends ElementType = 'p'> = TypographyOwnProps<T> & Omit<ComponentPropsWithoutRef<T>, keyof TypographyOwnProps<T>>;
+
+declare const Typography: <T extends ElementType = "p">({ as, variant, color, align, lines, className, style, ...rest }: TypographyProps<T>) => react.JSX.Element;
+
 interface NavigationItem {
     value: string;
     label: string;
@@ -987,5 +1000,190 @@ declare const useTheme: () => {
     readonly setTheme: (theme: Theme) => void;
 };
 
-export { AppShell, Avatar, CallRow, Checkbox, CodeInput, ConfirmProvider, ContactRow, DialogIcon, DropArea, EmptyState, Glass, GlassAlert, GlassBadge, GlassButton, GlassCalendar, GlassDatePicker, GlassDialog, GlassIconButton, GlassInput, GlassNote, GlassPopover, GlassSidebar, GlassSlider, GlassSwitch, GlassTabBar, GlassToast, GroupAvatar, GroupRow, GroupedList, ListRow, Logo, MemberRow, MenuItem, MenuSeparator, MessageBox, PersonShortcut, PickRow, PicturePicker, ProgressBar, QrCode, RadioButton, RadioGroup, SegmentedControl, SelectMark, Skeleton, SkeletonList, TabBarTablet, ThemeSwitcher, ThrowFileArea, ThrowTarget, ThrowableFile, ThrownFile, Toaster, Tooltip, Wallpaper, addDays, addMonths, formatFileSize, getStoredTheme, getToday, initTheme, resolveTheme, setTheme, toDate, toDateKey, toast, useConfirm, useFocusTrap, useMediaQuery, useTheme };
-export type { AppShellProps, AvatarPicture, AvatarProps, CalendarTexts, CallRowProps, CheckboxProps, ChoiceProps, ChoiceSize, CodeInputProps, ConfirmOptions, ContactRowProps, DateRange, DropAreaProps, EmptyStateProps, FileRejectReason, GlassAlertProps, GlassBadgeProps, GlassBadgeTone, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassCalendarProps, GlassDatePickerProps, GlassDialogProps, GlassDialogReason, GlassDialogSize, GlassDialogStatus, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassNoteProps, GlassNoteTone, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSidebarProps, GlassSliderProps, GlassSwitchProps, GlassTabBarProps, GlassToastProps, GlassVariant, GroupAvatarProps, GroupRowProps, GroupedListProps, ListRowProps, LogoProps, MemberRowProps, MenuItemProps, MessageBoxProps, NavigationItem, NavigationProps, PersonShortcutProps, PickRowProps, PicturePickerProps, Presence, ProgressBarProps, QrCodeProps, RadioButtonProps, RadioGroupProps, RadioOption, RejectedFile, ResolvedTheme, SegmentedControlProps, SegmentedOption, SelectMarkProps, SkeletonListProps, SkeletonProps, TabBarTabletProps, Theme, ThemeSwitcherProps, ThrowFileAreaProps, ThrowTargetProps, ThrowTransfer, ThrowableFileProps, ThrownFileProps, ToastAction, ToastOptions, ToastPosition, ToastTone, ToasterProps, TooltipAlign, TooltipProps, TooltipSide, WallpaperProps, WallpaperVariant };
+/**
+ * Every design token as a typed CSS variable reference.
+ * Values are `var(--name)` strings, so they follow the active theme and work in inline styles.
+ *
+ *   tokens.color.brandDefault  → 'var(--brand-default)'
+ *   tokens.space[16]           → 'var(--space-16)'
+ *   tokens.radius['2xl']       → 'var(--radius-2xl)'
+ *
+ * Keep in step with the CSS files in this folder: tokens.test.ts fails when they drift apart.
+ */
+declare const tokens: {
+    readonly color: {
+        readonly brandDefault: "var(--brand-default)";
+        readonly brandHover: "var(--brand-hover)";
+        readonly brandTint: "var(--brand-tint)";
+        readonly brandText: "var(--brand-text)";
+        readonly onBrand: "var(--on-brand)";
+        readonly brandGradient: "var(--brand-gradient)";
+        readonly brandGradientHover: "var(--brand-gradient-hover)";
+        readonly brandGradientPressed: "var(--brand-gradient-pressed)";
+        readonly bgPage: "var(--bg-page)";
+        readonly bgSurface: "var(--bg-surface)";
+        readonly bgSunken: "var(--bg-sunken)";
+        readonly bgInk: "var(--bg-ink)";
+        readonly textPrimary: "var(--text-primary)";
+        readonly textSecondary: "var(--text-secondary)";
+        readonly textInverse: "var(--text-inverse)";
+        readonly textInverseSecondary: "var(--text-inverse-secondary)";
+        readonly borderSubtle: "var(--border-subtle)";
+        readonly borderStrong: "var(--border-strong)";
+        readonly focusRing: "var(--focus-ring)";
+        readonly successDefault: "var(--success-default)";
+        readonly successTint: "var(--success-tint)";
+        readonly successText: "var(--success-text)";
+        readonly errorDefault: "var(--error-default)";
+        readonly errorTint: "var(--error-tint)";
+        readonly errorText: "var(--error-text)";
+        readonly warningDefault: "var(--warning-default)";
+        readonly warningTint: "var(--warning-tint)";
+        readonly warningText: "var(--warning-text)";
+        readonly infoDefault: "var(--info-default)";
+        readonly infoTint: "var(--info-tint)";
+        readonly infoText: "var(--info-text)";
+    };
+    readonly glass: {
+        readonly glassLight: "var(--glass-light)";
+        readonly glassMedium: "var(--glass-medium)";
+        readonly glassStrong: "var(--glass-strong)";
+        readonly glassMenu: "var(--glass-menu)";
+        readonly glassSheet: "var(--glass-sheet)";
+        readonly glassCell: "var(--glass-cell)";
+        readonly glassControl: "var(--glass-control)";
+        readonly glassFill: "var(--glass-fill)";
+        readonly glassFallback: "var(--glass-fallback)";
+        readonly glassEdge: "var(--glass-edge)";
+        readonly glassHairline: "var(--glass-hairline)";
+        readonly glassScrim: "var(--glass-scrim)";
+        readonly glassSelected: "var(--glass-selected)";
+        readonly glassHover: "var(--glass-hover)";
+        readonly glassPressed: "var(--glass-pressed)";
+        readonly glassHoverDanger: "var(--glass-hover-danger)";
+        readonly glassDark: "var(--glass-dark)";
+        readonly glassEdgeDark: "var(--glass-edge-dark)";
+        readonly glassControlDark: "var(--glass-control-dark)";
+        readonly glassHairlineDark: "var(--glass-hairline-dark)";
+        readonly glassFallbackDark: "var(--glass-fallback-dark)";
+        readonly glassBlurDark: "var(--glass-blur-dark)";
+        readonly glassShadowDark: "var(--glass-shadow-dark)";
+        readonly glassSuccess: "var(--glass-success)";
+        readonly glassError: "var(--glass-error)";
+        readonly glassWarning: "var(--glass-warning)";
+        readonly glassInfo: "var(--glass-info)";
+        readonly glassBlurLight: "var(--glass-blur-light)";
+        readonly glassBlurMedium: "var(--glass-blur-medium)";
+        readonly glassBlurStrong: "var(--glass-blur-strong)";
+        readonly glassBlurMenu: "var(--glass-blur-menu)";
+        readonly glassShadowLight: "var(--glass-shadow-light)";
+        readonly glassShadowMedium: "var(--glass-shadow-medium)";
+        readonly glassShadowStrong: "var(--glass-shadow-strong)";
+        readonly glassShadowMenu: "var(--glass-shadow-menu)";
+        readonly glassShadowControl: "var(--glass-shadow-control)";
+        readonly brandShadow: "var(--brand-shadow)";
+        readonly brandShadowHover: "var(--brand-shadow-hover)";
+        readonly brandShadowPressed: "var(--brand-shadow-pressed)";
+        readonly glassRaised: "var(--glass-raised)";
+        readonly glassRaisedHover: "var(--glass-raised-hover)";
+        readonly glassRaisedRim: "var(--glass-raised-rim)";
+        readonly glassRaisedShadow: "var(--glass-raised-shadow)";
+        readonly glassOn: "var(--glass-on)";
+        readonly glassOnHover: "var(--glass-on-hover)";
+        readonly glassOnText: "var(--glass-on-text)";
+        readonly tooltipFill: "var(--tooltip-fill)";
+        readonly tooltipText: "var(--tooltip-text)";
+        readonly tooltipShadow: "var(--tooltip-shadow)";
+        readonly dangerGradient: "var(--danger-gradient)";
+        readonly dangerGradientHover: "var(--danger-gradient-hover)";
+        readonly dangerShadow: "var(--danger-shadow)";
+    };
+    readonly typography: {
+        readonly fontSans: "var(--font-sans)";
+        readonly weightRegular: "var(--weight-regular)";
+        readonly weightMedium: "var(--weight-medium)";
+        readonly weightSemibold: "var(--weight-semibold)";
+        readonly weightBold: "var(--weight-bold)";
+        readonly typeDisplay: "var(--type-display)";
+        readonly typeDisplayTracking: "var(--type-display-tracking)";
+        readonly typeTitleLarge: "var(--type-title-large)";
+        readonly typeTitleLargeTracking: "var(--type-title-large-tracking)";
+        readonly typeTitleSecondary: "var(--type-title-secondary)";
+        readonly typeTitleSecondaryTracking: "var(--type-title-secondary-tracking)";
+        readonly typeTitleActive: "var(--type-title-active)";
+        readonly typeTitleActiveTracking: "var(--type-title-active-tracking)";
+        readonly typeHeading18: "var(--type-heading-18)";
+        readonly typeHeading18Tracking: "var(--type-heading-18-tracking)";
+        readonly typeHeading16: "var(--type-heading-16)";
+        readonly typeHeading16Tracking: "var(--type-heading-16-tracking)";
+        readonly typeBodyRegular: "var(--type-body-regular)";
+        readonly typeBodyMedium: "var(--type-body-medium)";
+        readonly typeBodySemibold: "var(--type-body-semibold)";
+        readonly typeBodyBold: "var(--type-body-bold)";
+        readonly typeBodyTracking: "var(--type-body-tracking)";
+        readonly typeLabelButton: "var(--type-label-button)";
+        readonly typeLabelButtonTracking: "var(--type-label-button-tracking)";
+        readonly typeRow: "var(--type-row)";
+        readonly typeRowTracking: "var(--type-row-tracking)";
+        readonly typeCaptionRegular: "var(--type-caption-regular)";
+        readonly typeCaptionSemibold: "var(--type-caption-semibold)";
+        readonly typeCaptionBold: "var(--type-caption-bold)";
+        readonly typeSmall: "var(--type-small)";
+        readonly typeLabelChip: "var(--type-label-chip)";
+        readonly typeBadge: "var(--type-badge)";
+        readonly typeMicro: "var(--type-micro)";
+        readonly typeOtpDigit: "var(--type-otp-digit)";
+        readonly typeMono: "var(--type-mono)";
+    };
+    readonly space: {
+        readonly 4: "var(--space-4)";
+        readonly 8: "var(--space-8)";
+        readonly 12: "var(--space-12)";
+        readonly 16: "var(--space-16)";
+        readonly 20: "var(--space-20)";
+        readonly 24: "var(--space-24)";
+        readonly 32: "var(--space-32)";
+        readonly 40: "var(--space-40)";
+        readonly 48: "var(--space-48)";
+        readonly 64: "var(--space-64)";
+        readonly 96: "var(--space-96)";
+        readonly touchTarget: "var(--touch-target)";
+        readonly controlHeight: "var(--control-height)";
+        readonly pageEdge: "var(--page-edge)";
+        readonly contentMax: "var(--content-max)";
+        readonly sidebarWidth: "var(--sidebar-width)";
+        readonly tabBarSpace: "var(--tab-bar-space)";
+        readonly popupMin: "var(--popup-min)";
+        readonly popupMax: "var(--popup-max)";
+        readonly safeTop: "var(--safe-top)";
+        readonly safeRight: "var(--safe-right)";
+        readonly safeBottom: "var(--safe-bottom)";
+        readonly safeLeft: "var(--safe-left)";
+    };
+    readonly radius: {
+        readonly sm: "var(--radius-sm)";
+        readonly md: "var(--radius-md)";
+        readonly lg: "var(--radius-lg)";
+        readonly xl: "var(--radius-xl)";
+        readonly '2xl': "var(--radius-2xl)";
+        readonly '3xl': "var(--radius-3xl)";
+        readonly full: "var(--radius-full)";
+    };
+    readonly motion: {
+        readonly durationPress: "var(--duration-press)";
+        readonly durationFade: "var(--duration-fade)";
+        readonly durationSheet: "var(--duration-sheet)";
+        readonly easeStandard: "var(--ease-standard)";
+        readonly easeSheet: "var(--ease-sheet)";
+        readonly sheetOffset: "var(--sheet-offset)";
+    };
+};
+/** Name of any design token, without the leading `--`. */
+type TokenName = 'brand-default' | 'brand-hover' | 'brand-tint' | 'brand-text' | 'on-brand' | 'brand-gradient' | 'brand-gradient-hover' | 'brand-gradient-pressed' | 'bg-page' | 'bg-surface' | 'bg-sunken' | 'bg-ink' | 'text-primary' | 'text-secondary' | 'text-inverse' | 'text-inverse-secondary' | 'border-subtle' | 'border-strong' | 'focus-ring' | 'success-default' | 'success-tint' | 'success-text' | 'error-default' | 'error-tint' | 'error-text' | 'warning-default' | 'warning-tint' | 'warning-text' | 'info-default' | 'info-tint' | 'info-text' | 'glass-light' | 'glass-medium' | 'glass-strong' | 'glass-menu' | 'glass-sheet' | 'glass-cell' | 'glass-control' | 'glass-fill' | 'glass-fallback' | 'glass-edge' | 'glass-hairline' | 'glass-scrim' | 'glass-selected' | 'glass-hover' | 'glass-pressed' | 'glass-hover-danger' | 'glass-dark' | 'glass-edge-dark' | 'glass-control-dark' | 'glass-hairline-dark' | 'glass-fallback-dark' | 'glass-blur-dark' | 'glass-shadow-dark' | 'glass-success' | 'glass-error' | 'glass-warning' | 'glass-info' | 'glass-blur-light' | 'glass-blur-medium' | 'glass-blur-strong' | 'glass-blur-menu' | 'glass-shadow-light' | 'glass-shadow-medium' | 'glass-shadow-strong' | 'glass-shadow-menu' | 'glass-shadow-control' | 'brand-shadow' | 'brand-shadow-hover' | 'brand-shadow-pressed' | 'glass-raised' | 'glass-raised-hover' | 'glass-raised-rim' | 'glass-raised-shadow' | 'glass-on' | 'glass-on-hover' | 'glass-on-text' | 'tooltip-fill' | 'tooltip-text' | 'tooltip-shadow' | 'danger-gradient' | 'danger-gradient-hover' | 'danger-shadow' | 'font-sans' | 'weight-regular' | 'weight-medium' | 'weight-semibold' | 'weight-bold' | 'type-display' | 'type-display-tracking' | 'type-title-large' | 'type-title-large-tracking' | 'type-title-secondary' | 'type-title-secondary-tracking' | 'type-title-active' | 'type-title-active-tracking' | 'type-heading-18' | 'type-heading-18-tracking' | 'type-heading-16' | 'type-heading-16-tracking' | 'type-body-regular' | 'type-body-medium' | 'type-body-semibold' | 'type-body-bold' | 'type-body-tracking' | 'type-label-button' | 'type-label-button-tracking' | 'type-row' | 'type-row-tracking' | 'type-caption-regular' | 'type-caption-semibold' | 'type-caption-bold' | 'type-small' | 'type-label-chip' | 'type-badge' | 'type-micro' | 'type-otp-digit' | 'type-mono' | 'space-4' | 'space-8' | 'space-12' | 'space-16' | 'space-20' | 'space-24' | 'space-32' | 'space-40' | 'space-48' | 'space-64' | 'space-96' | 'touch-target' | 'control-height' | 'page-edge' | 'content-max' | 'sidebar-width' | 'tab-bar-space' | 'popup-min' | 'popup-max' | 'safe-top' | 'safe-right' | 'safe-bottom' | 'safe-left' | 'radius-sm' | 'radius-md' | 'radius-lg' | 'radius-xl' | 'radius-2xl' | 'radius-3xl' | 'radius-full' | 'duration-press' | 'duration-fade' | 'duration-sheet' | 'ease-standard' | 'ease-sheet' | 'sheet-offset';
+/** `cssVar('brand-default')` → `'var(--brand-default)'`. Pass a fallback for the second argument. */
+declare const cssVar: (name: TokenName, fallback?: string) => string;
+/** The token's current value, e.g. `'#6ec531'`. Useful for canvas, charts or meta theme-color. */
+declare const readToken: (name: TokenName, element?: Element) => string;
+
+export { AppShell, Avatar, CallRow, Checkbox, CodeInput, ConfirmProvider, ContactRow, DialogIcon, DropArea, EmptyState, Glass, GlassAlert, GlassBadge, GlassButton, GlassCalendar, GlassDatePicker, GlassDialog, GlassIconButton, GlassInput, GlassNote, GlassPopover, GlassSidebar, GlassSlider, GlassSwitch, GlassTabBar, GlassToast, GroupAvatar, GroupRow, GroupedList, ListRow, Logo, MemberRow, MenuItem, MenuSeparator, MessageBox, PersonShortcut, PickRow, PicturePicker, ProgressBar, QrCode, RadioButton, RadioGroup, SegmentedControl, SelectMark, Skeleton, SkeletonList, TabBarTablet, ThemeSwitcher, ThrowFileArea, ThrowTarget, ThrowableFile, ThrownFile, Toaster, Tooltip, Typography, Wallpaper, addDays, addMonths, cssVar, formatFileSize, getStoredTheme, getToday, initTheme, readToken, resolveTheme, setTheme, toDate, toDateKey, toast, tokens, useConfirm, useFocusTrap, useMediaQuery, useTheme };
+export type { AppShellProps, AvatarPicture, AvatarProps, CalendarTexts, CallRowProps, CheckboxProps, ChoiceProps, ChoiceSize, CodeInputProps, ConfirmOptions, ContactRowProps, DateRange, DropAreaProps, EmptyStateProps, FileRejectReason, GlassAlertProps, GlassBadgeProps, GlassBadgeTone, GlassButtonProps, GlassButtonSize, GlassButtonVariant, GlassCalendarProps, GlassDatePickerProps, GlassDialogProps, GlassDialogReason, GlassDialogSize, GlassDialogStatus, GlassElement, GlassIconButtonProps, GlassIconButtonSize, GlassIconButtonTooltipSide, GlassIconButtonVariant, GlassInputElement, GlassInputOption, GlassInputProps, GlassInputSize, GlassInputVariant, GlassNoteProps, GlassNoteTone, GlassPadding, GlassPopoverAlign, GlassPopoverProps, GlassPopoverReason, GlassPopoverSide, GlassProps, GlassRadius, GlassSidebarProps, GlassSliderProps, GlassSwitchProps, GlassTabBarProps, GlassToastProps, GlassVariant, GroupAvatarProps, GroupRowProps, GroupedListProps, ListRowProps, LogoProps, MemberRowProps, MenuItemProps, MessageBoxProps, NavigationItem, NavigationProps, PersonShortcutProps, PickRowProps, PicturePickerProps, Presence, ProgressBarProps, QrCodeProps, RadioButtonProps, RadioGroupProps, RadioOption, RejectedFile, ResolvedTheme, SegmentedControlProps, SegmentedOption, SelectMarkProps, SkeletonListProps, SkeletonProps, TabBarTabletProps, Theme, ThemeSwitcherProps, ThrowFileAreaProps, ThrowTargetProps, ThrowTransfer, ThrowableFileProps, ThrownFileProps, ToastAction, ToastOptions, ToastPosition, ToastTone, ToasterProps, TokenName, TooltipAlign, TooltipProps, TooltipSide, TypographyColor, TypographyProps, TypographyVariant, WallpaperProps, WallpaperVariant };

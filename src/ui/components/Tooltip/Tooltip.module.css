@@ -5,10 +5,10 @@
   box-sizing: border-box;
   width: max-content;
   margin: 0;
-  padding: var(--space-8) var(--space-12);
+  padding: 7px var(--space-12);
   overflow: visible;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   background-color: var(--tooltip-fill);
   box-shadow: var(--tooltip-shadow);
   color: var(--tooltip-text);

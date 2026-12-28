@@ -19,6 +19,14 @@
   --glass-pressed: rgb(110 197 49 / 34%);
   --glass-hover-danger: rgb(220 38 38 / 10%);
 
+  --glass-dark: rgb(9 29 14 / 59%);
+  --glass-edge-dark: rgb(255 255 255 / 22%);
+  --glass-control-dark: rgb(255 255 255 / 16%);
+  --glass-hairline-dark: rgb(255 255 255 / 14%);
+  --glass-fallback-dark: rgb(16 33 20 / 96%);
+  --glass-blur-dark: blur(11px);
+  --glass-shadow-dark: inset 0 1px 1px rgb(255 255 255 / 25%), 0 12px 32px rgb(8 36 13 / 30%);
+
   --glass-success: rgb(110 197 49 / 22%);
   --glass-error: rgb(220 38 38 / 14%);
   --glass-warning: rgb(217 119 6 / 16%);
@@ -123,6 +131,7 @@
     --glass-strong: var(--glass-fallback);
     --glass-menu: var(--glass-fallback);
     --glass-sheet: var(--glass-fallback);
+    --glass-dark: var(--glass-fallback-dark);
   }
 }
 
@@ -135,9 +144,11 @@
     --glass-strong: var(--glass-fallback);
     --glass-menu: var(--glass-fallback);
     --glass-sheet: var(--glass-fallback);
+    --glass-dark: var(--glass-fallback-dark);
     --glass-blur-light: none;
     --glass-blur-medium: none;
     --glass-blur-strong: none;
     --glass-blur-menu: none;
+    --glass-blur-dark: none;
   }
 }

@@ -165,7 +165,7 @@
 .month:focus-visible {
   z-index: 1;
   outline: 3px solid var(--focus-ring);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .today {

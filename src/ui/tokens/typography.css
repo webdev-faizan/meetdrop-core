@@ -1,8 +1,7 @@
 :root {
   --font-sans:
-    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
-  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    -apple-system, BlinkMacSystemFont, 'Inter Variable', Inter, system-ui, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -49,5 +48,5 @@
   --type-micro: 500 0.6875rem / 0.8125rem var(--font-sans);
 
   --type-otp-digit: 600 2rem / 2.5rem var(--font-sans);
-  --type-mono: 400 0.875rem / 1.25rem var(--font-mono);
+  --type-mono: 400 0.875rem / 1.25rem var(--font-sans);
 }

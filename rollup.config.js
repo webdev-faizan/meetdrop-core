@@ -7,6 +7,7 @@ import postcss from 'rollup-plugin-postcss';
 import postcssImport from 'postcss-import';
 import postcssUrl from 'postcss-url';
 import url from '@rollup/plugin-url';
+import postcssCore from 'postcss';
 import { readFileSync } from 'fs';
 
 /**
@@ -35,13 +36,30 @@ const libraries = [
     dependencies: { '@meetdrop/core': `^${version}` },
     peerDependencies: { react: '>=19', 'react-dom': '>=19' },
     sideEffects: ['**/*.css'],
+    // Extra stylesheets published next to the JS, for apps that want the tokens without React.
+    stylesheets: { 'tokens.css': 'src/ui/tokens/index.css' },
+    // The Inter font is bundled, and its license (SIL OFL) must travel with it.
+    files: { 'Inter-LICENSE.txt': 'src/ui/assets/fonts/Inter-LICENSE.txt' },
   },
 ];
+
+/**
+ * Fonts and images are inlined as data URIs. The styles are injected from JS, so a
+ * relative url() would resolve against the host page, not the package, and break.
+ */
+const inlineAssets = () => [postcssImport(), postcssUrl({ url: 'inline', maxSize: Infinity })];
 
 /** Writes package.json + README.md next to the build so the folder can be published. */
 const packageFiles = lib => ({
   name: 'package-files',
-  generateBundle() {
+  async generateBundle() {
+    for (const [fileName, from] of Object.entries(lib.stylesheets ?? {})) {
+      const { css } = await postcssCore(inlineAssets()).process(readFileSync(from, 'utf8'), { from });
+      this.emitFile({ type: 'asset', fileName, source: css });
+    }
+    for (const [fileName, from] of Object.entries(lib.files ?? {})) {
+      this.emitFile({ type: 'asset', fileName, source: readFileSync(from) });
+    }
     const manifest = {
       name: lib.name,
       version,
@@ -52,6 +70,8 @@ const packageFiles = lib => ({
       types: 'index.d.ts',
       exports: {
         '.': { types: './index.d.ts', import: './index.js', require: './index.cjs' },
+        ...Object.fromEntries(Object.keys(lib.stylesheets ?? {}).map(file => [`./${file}`, `./${file}`])),
+        './package.json': './package.json',
       },
       sideEffects: lib.sideEffects,
       dependencies: lib.dependencies,
@@ -88,7 +108,7 @@ export default libraries.flatMap(lib => {
         url({ include: ['**/*.svg', '**/*.png', '**/*.jpg', '**/*.webp'], limit: Infinity }),
         typescript({ tsconfig, outDir, declaration: false, declarationDir: undefined, noEmitOnError: false }),
         // Inline images (wallpapers) used in CSS so the published package is self-contained
-        postcss({ plugins: [postcssImport(), postcssUrl({ url: 'inline', maxSize: 50, fallback: 'copy' })], autoModules: true }),
+        postcss({ plugins: inlineAssets(), autoModules: true }),
         terser(),
       ],
       external: isExternal,

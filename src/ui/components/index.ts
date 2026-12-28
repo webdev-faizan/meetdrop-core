@@ -26,3 +26,4 @@ export * from './QrCode';
 export * from './Skeleton';
 export * from './People';
 export * from './ThrownFile';
+export * from './Typography';

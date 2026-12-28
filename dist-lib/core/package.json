@@ -11,7 +11,8 @@
       "types": "./index.d.ts",
       "import": "./index.js",
       "require": "./index.cjs"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "sideEffects": false,
   "dependencies": {},

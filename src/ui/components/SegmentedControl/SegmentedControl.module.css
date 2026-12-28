@@ -64,7 +64,8 @@
 }
 
 .small .segment {
-  font: var(--type-caption-semibold);
+  font: var(--type-caption-regular);
+  letter-spacing: normal;
 }
 
 .segment svg {
@@ -73,6 +74,9 @@
 
 .selected {
   color: var(--on-brand);
+}
+
+.segment.selected {
   font-weight: var(--weight-semibold);
 }
 
@@ -93,7 +97,7 @@
 
 .input:focus-visible {
   outline: 3px solid var(--focus-ring);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 @media (hover: hover) {

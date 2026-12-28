@@ -27,9 +27,11 @@
     transform var(--duration-press) var(--ease-standard);
 }
 
-.option:hover {
-  background: var(--glass-hover);
-  color: var(--text-primary);
+@media (hover: hover) {
+  .option:hover {
+    background: var(--glass-hover);
+    color: var(--text-primary);
+  }
 }
 
 .option:active {
@@ -37,7 +39,7 @@
 }
 
 .option:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

@@ -20,7 +20,7 @@
 
 .link:focus-visible {
   outline: 3px solid var(--focus-ring);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .icon {
@@ -97,8 +97,8 @@
   align-items: center;
   gap: 6px;
   min-height: 0;
-  margin: -4px;
-  padding: 4px;
+  margin: -5px;
+  padding: 5px;
   overflow-y: auto;
   scrollbar-width: none;
 }

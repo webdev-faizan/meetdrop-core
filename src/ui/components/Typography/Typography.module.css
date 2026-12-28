@@ -1,0 +1,173 @@
+.root {
+  min-width: 0;
+  margin: 0;
+  letter-spacing: normal;
+}
+
+.display {
+  font: var(--type-display);
+  letter-spacing: var(--type-display-tracking);
+}
+
+.titleLarge {
+  font: var(--type-title-large);
+  letter-spacing: var(--type-title-large-tracking);
+}
+
+.titleSecondary {
+  font: var(--type-title-secondary);
+  letter-spacing: var(--type-title-secondary-tracking);
+}
+
+.titleActive {
+  font: var(--type-title-active);
+  letter-spacing: var(--type-title-active-tracking);
+}
+
+.heading18 {
+  font: var(--type-heading-18);
+  letter-spacing: var(--type-heading-18-tracking);
+}
+
+.heading16 {
+  font: var(--type-heading-16);
+  letter-spacing: var(--type-heading-16-tracking);
+}
+
+.bodyRegular {
+  font: var(--type-body-regular);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.bodyMedium {
+  font: var(--type-body-medium);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.bodySemibold {
+  font: var(--type-body-semibold);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.bodyBold {
+  font: var(--type-body-bold);
+  letter-spacing: var(--type-body-tracking);
+}
+
+.row {
+  font: var(--type-row);
+  letter-spacing: var(--type-row-tracking);
+}
+
+.labelButton {
+  font: var(--type-label-button);
+  letter-spacing: var(--type-label-button-tracking);
+}
+
+.captionRegular {
+  font: var(--type-caption-regular);
+}
+
+.captionSemibold {
+  font: var(--type-caption-semibold);
+}
+
+.captionBold {
+  font: var(--type-caption-bold);
+}
+
+.small {
+  font: var(--type-small);
+}
+
+.labelChip {
+  font: var(--type-label-chip);
+}
+
+.badge {
+  font: var(--type-badge);
+  font-variant-numeric: tabular-nums;
+}
+
+.micro {
+  font: var(--type-micro);
+}
+
+.otpDigit {
+  font: var(--type-otp-digit);
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font: var(--type-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.primary {
+  color: var(--text-primary);
+}
+
+.secondary {
+  color: var(--text-secondary);
+}
+
+.brand {
+  color: var(--brand-text);
+}
+
+.success {
+  color: var(--success-text);
+}
+
+.error {
+  color: var(--error-text);
+}
+
+.warning {
+  color: var(--warning-text);
+}
+
+.info {
+  color: var(--info-text);
+}
+
+.inverse {
+  color: var(--text-inverse);
+}
+
+.inverseSecondary {
+  color: var(--text-inverse-secondary);
+}
+
+.onBrand {
+  color: var(--on-brand);
+}
+
+.disabled {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.inherit {
+  color: inherit;
+}
+
+.start {
+  text-align: start;
+}
+
+.center {
+  text-align: center;
+}
+
+.end {
+  text-align: end;
+}
+
+.clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+}
